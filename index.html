@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Prime Motion Rehab — Dr. Kuberan PT</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --blue:#0061FF;--blue-hover:#0052D9;--blue-light:#E8F1FF;--blue-mid:#C2D8FF;--blue-pale:#F0F6FF;
+  --white:#FFFFFF;--canvas:#F5F7FB;--surface:#FFFFFF;
+  --border:#E4E9F2;--border2:#D0D8E8;
+  --text:#0A0E1A;--text2:#3D4A6B;--text3:#7B8DB0;--text4:#B0BDD4;
+  --green:#00C48C;--green-light:#E0FFF5;--green-mid:#A0F0D8;
+  --amber:#FF9500;--amber-light:#FFF4E0;--amber-mid:#FFD580;
+  --red:#FF3B30;--red-light:#FFF0EF;--red-mid:#FFB3AE;
+  --purple:#7B61FF;--purple-light:#F0EEFF;
+  --teal:#00B4D8;--teal-light:#E0F8FF;
+  --r:12px;--r2:16px;--r3:24px;--r-pill:100px;
+  --shadow-xs:0 1px 2px rgba(0,0,0,0.06);
+  --shadow-sm:0 2px 8px rgba(0,97,255,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 20px rgba(0,97,255,0.10),0 2px 6px rgba(0,0,0,0.06);
+  --shadow-blue:0 4px 20px rgba(0,97,255,0.25);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Figtree',sans-serif;background:var(--canvas);color:var(--text);display:flex;font-size:14px;line-height:1.5;}
+
+/* ── SIDEBAR ── */
+.sb{width:234px;flex-shrink:0;background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;z-index:20;}
+
+/* LOGO ZONE */
+.sb-logo{padding:20px 18px 16px;border-bottom:1px solid var(--border);}
+.logo-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--blue);box-shadow:var(--shadow-blue);
+}
+.logo-wordmark{flex:1;}
+.logo-name{font-size:13.5px;font-weight:800;color:var(--text);letter-spacing:-0.3px;line-height:1.1;}
+.logo-name span{color:var(--blue);}
+.logo-tagline{font-size:10px;font-weight:500;color:var(--text3);margin-top:1px;letter-spacing:0.2px;}
+.dr-card{background:var(--blue-pale);border:1px solid var(--blue-mid);border-radius:var(--r);padding:10px 12px;display:flex;align-items:center;gap:8px;}
+.dr-av{width:30px;height:30px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:white;flex-shrink:0;}
+.dr-info{}
+.dr-name{font-size:11px;font-weight:700;color:var(--text);line-height:1.2;}
+.dr-role{font-size:9.5px;color:var(--blue);font-weight:600;margin-top:1px;}
+.ai-row{display:flex;align-items:center;gap:5px;margin-top:6px;cursor:pointer;}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0;transition:background 0.3s;}
+.ai-dot.on{background:var(--green);box-shadow:0 0 5px rgba(0,196,140,0.5);}
+.ai-label{font-size:10px;color:var(--text3);font-weight:500;}
+
+/* NAV */
+.sb-nav{padding:12px 10px;flex:1;overflow-y:auto;}
+.sb-nav::-webkit-scrollbar{width:0;}
+.nav-grp{margin-bottom:4px;}
+.nav-grp-lbl{font-size:9.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--text4);padding:8px 8px 5px;}
+.nb{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:var(--r);cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);background:transparent;border:none;font-family:'Figtree',sans-serif;transition:all 0.15s;margin-bottom:1px;text-align:left;position:relative;}
+.nb:hover{background:var(--blue-pale);color:var(--blue);}
+.nb.on{background:var(--blue-light);color:var(--blue);font-weight:700;}
+.nb-ic{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:var(--border);transition:background 0.15s;}
+.nb.on .nb-ic{background:var(--blue);filter:none;}
+.nb:hover .nb-ic{background:var(--blue-light);}
+.nb.on .nb-ic svg,.nb.on .nb-ic span{filter:brightness(0) invert(1);}
+.nb-pill{margin-left:auto;background:var(--blue);color:white;font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:var(--r-pill);min-width:20px;text-align:center;}
+
+.sb-foot{padding:10px;border-top:1px solid var(--border);}
+.sb-settings{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:var(--r);cursor:pointer;font-size:12.5px;font-weight:500;color:var(--text3);background:transparent;border:none;font-family:'Figtree',sans-serif;transition:all 0.15s;width:100%;}
+.sb-settings:hover{background:var(--canvas);color:var(--text);}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+
+/* TOPBAR */
+.topbar{background:var(--white);border-bottom:1px solid var(--border);height:60px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;z-index:10;}
+.tb-heading{font-size:17px;font-weight:800;color:var(--text);letter-spacing:-0.4px;}
+.tb-sub{font-size:11.5px;color:var(--text3);margin-top:1px;font-weight:400;}
+.tb-right{display:flex;align-items:center;gap:8px;}
+.tb-date{font-size:11.5px;color:var(--text3);background:var(--canvas);border:1px solid var(--border);padding:5px 12px;border-radius:var(--r-pill);font-weight:500;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:var(--r);cursor:pointer;font-size:13px;font-weight:600;border:none;transition:all 0.15s;font-family:'Figtree',sans-serif;letter-spacing:-0.1px;white-space:nowrap;}
+.btn-blue{background:var(--blue);color:white;box-shadow:var(--shadow-blue);}
+.btn-blue:hover{background:var(--blue-hover);box-shadow:0 6px 24px rgba(0,97,255,0.3);}
+.btn-blue:disabled{opacity:0.5;cursor:not-allowed;}
+.btn-outline{background:white;color:var(--text2);border:1.5px solid var(--border2);}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-pale);}
+.btn-ghost{background:transparent;color:var(--text3);border:none;}
+.btn-ghost:hover{background:var(--canvas);color:var(--text);}
+.btn-red{background:var(--red-light);color:var(--red);border:1.5px solid var(--red-mid);}
+.btn-red:hover{background:#ffe0de;}
+.btn-green{background:var(--green-light);color:var(--green);border:1.5px solid var(--green-mid);}
+.btn-sm{padding:6px 12px;font-size:12px;}
+.btn-xs{padding:4px 9px;font-size:11px;}
+.btn-lg{padding:12px 24px;font-size:14px;}
+.btn-full{width:100%;}
+.btn-pill{border-radius:var(--r-pill);}
+
+/* CONTENT */
+.content{flex:1;overflow-y:auto;padding:24px 28px;background:var(--canvas);}
+.panel{display:none;}
+.panel.on{display:block;animation:fadeUp 0.2s cubic-bezier(0.22,1,0.36,1);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);box-shadow:var(--shadow-sm);}
+.card-hd{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.card-title{font-size:14px;font-weight:700;color:var(--text);letter-spacing:-0.2px;}
+.card-sub{font-size:11.5px;color:var(--text3);margin-top:2px;}
+.card-body{padding:20px;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.stat{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:20px;box-shadow:var(--shadow-sm);transition:all 0.2s;cursor:default;}
+.stat:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.stat-ill{margin-bottom:12px;}
+.stat-n{font-size:30px;font-weight:800;color:var(--text);letter-spacing:-1px;line-height:1;}
+.stat-l{font-size:12px;color:var(--text3);margin-top:4px;font-weight:500;}
+
+/* FORMS */
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.fg label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);}
+.fc{padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--r);font-size:13.5px;color:var(--text);background:var(--white);font-family:'Figtree',sans-serif;outline:none;transition:all 0.15s;width:100%;}
+.fc:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,97,255,0.1);}
+.fc::placeholder{color:var(--text4);}
+textarea.fc{resize:vertical;min-height:78px;line-height:1.6;}
+select.fc{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='%237B8DB0'%3E%3Cpath d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.fg4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.form-block{background:var(--blue-pale);border:1px solid var(--blue-light);border-radius:var(--r2);padding:18px 20px;margin-bottom:16px;}
+.form-block-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--blue);margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.divider{border:none;border-top:1px solid var(--border);margin:16px 0;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:var(--r-pill);font-size:11px;font-weight:600;letter-spacing:0.1px;}
+.badge-blue{background:var(--blue-light);color:var(--blue);}
+.badge-green{background:var(--green-light);color:var(--green);}
+.badge-amber{background:var(--amber-light);color:var(--amber);}
+.badge-red{background:var(--red-light);color:var(--red);}
+.badge-purple{background:var(--purple-light);color:var(--purple);}
+.badge-gray{background:var(--canvas);color:var(--text3);border:1px solid var(--border);}
+.badge-teal{background:var(--teal-light);color:var(--teal);}
+
+/* SEARCH */
+.srch{position:relative;margin-bottom:16px;}
+.srch input{width:100%;padding:10px 13px 10px 38px;border:1.5px solid var(--border);border-radius:var(--r);font-size:13.5px;color:var(--text);background:var(--white);font-family:'Figtree',sans-serif;outline:none;transition:all 0.15s;}
+.srch input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,97,255,0.1);}
+.srch input::placeholder{color:var(--text4);}
+.srch-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text4);}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl thead tr{background:var(--canvas);}
+.tbl th{padding:10px 14px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);text-align:left;border-bottom:2px solid var(--border);}
+.tbl tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s;}
+.tbl tbody tr:hover{background:var(--blue-pale);}
+.tbl td{padding:12px 14px;font-size:13px;color:var(--text2);}
+.tbl tbody tr:last-child{border-bottom:none;}
+
+/* TABS */
+.tabs{display:flex;gap:2px;background:var(--canvas);border:1px solid var(--border);border-radius:var(--r);padding:3px;margin-bottom:18px;width:fit-content;}
+.tab{padding:7px 16px;border-radius:9px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text3);background:transparent;border:none;font-family:'Figtree',sans-serif;transition:all 0.15s;white-space:nowrap;}
+.tab.on{background:var(--white);color:var(--blue);box-shadow:var(--shadow-xs);}
+
+/* SECTION HEADER */
+.sec-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;gap:12px;}
+.sec-title{font-size:16px;font-weight:800;color:var(--text);letter-spacing:-0.4px;}
+.sec-sub{font-size:12px;color:var(--text3);margin-top:3px;font-weight:400;}
+
+/* EMPTY STATE */
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 20px;text-align:center;}
+.empty-title{font-size:16px;font-weight:700;color:var(--text2);margin-top:16px;margin-bottom:5px;}
+.empty-sub{font-size:13px;color:var(--text3);max-width:260px;line-height:1.6;}
+
+/* PATIENT ROW */
+.p-list{display:flex;flex-direction:column;gap:8px;}
+.p-row{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all 0.15s;}
+.p-row:hover{border-color:var(--blue);box-shadow:var(--shadow-md);transform:translateY(-1px);}
+.p-av{width:40px;height:40px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:white;flex-shrink:0;letter-spacing:-0.5px;}
+.p-nm{font-size:14px;font-weight:700;color:var(--text);letter-spacing:-0.2px;}
+.p-mt{font-size:12px;color:var(--text3);margin-top:2px;}
+
+/* EXERCISE CARD */
+.ex-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:16px;transition:all 0.15s;display:flex;flex-direction:column;gap:10px;}
+.ex-card:hover{border-color:var(--blue);box-shadow:var(--shadow-md);}
+.ex-nm{font-size:14px;font-weight:700;color:var(--text);letter-spacing:-0.2px;}
+.ex-specs{display:flex;gap:6px;flex-wrap:wrap;}
+.ex-spec{background:var(--blue-pale);color:var(--blue);font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:var(--r-pill);}
+.ex-desc{font-size:12.5px;color:var(--text3);line-height:1.65;}
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* SESSION / APPT CARD */
+.sess-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:16px 18px;display:flex;align-items:center;gap:14px;transition:all 0.15s;}
+.sess-card:hover{border-color:var(--blue);box-shadow:var(--shadow-sm);}
+.appt-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:14px 18px;display:flex;align-items:center;gap:14px;transition:all 0.15s;margin-bottom:8px;}
+.appt-card:hover{border-color:var(--blue);box-shadow:var(--shadow-sm);}
+.appt-blk{background:var(--blue);color:white;border-radius:10px;padding:8px 12px;text-align:center;flex-shrink:0;min-width:60px;}
+.appt-hr{font-size:14px;font-weight:800;line-height:1;}
+.appt-dt{font-size:9px;font-weight:600;opacity:0.75;margin-top:2px;}
+
+/* PAIN SCALE */
+.pain-row{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;}
+.pb{width:36px;height:36px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:700;border:1.5px solid var(--border);background:var(--white);transition:all 0.14s;display:flex;align-items:center;justify-content:center;color:var(--text3);font-family:'Figtree',sans-serif;}
+.pb:hover{border-color:var(--blue);}
+.pb.sel{color:white;border-color:transparent !important;}
+.ps-0.sel,.ps-1.sel,.ps-2.sel{background:var(--green);}
+.ps-3.sel,.ps-4.sel{background:#FFB347;}
+.ps-5.sel,.ps-6.sel{background:var(--amber);}
+.ps-7.sel,.ps-8.sel{background:#FF6340;}
+.ps-9.sel,.ps-10.sel{background:var(--red);}
+
+/* GUIDELINE CARD */
+.gl-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:all 0.15s;cursor:pointer;}
+.gl-card:hover{border-color:var(--blue);box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.gl-top{padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);}
+.gl-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.gl-body{padding:14px 18px;}
+.gl-src{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:6px;}
+.gl-point{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--text2);margin-bottom:6px;line-height:1.5;}
+.gl-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:5px;}
+
+/* ARTICLE CARD */
+.art-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:16px 18px;display:flex;gap:14px;transition:all 0.15s;margin-bottom:8px;}
+.art-card:hover{border-color:var(--blue);box-shadow:var(--shadow-sm);}
+.art-ic{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--blue-pale);border:1px solid var(--blue-light);flex-shrink:0;}
+
+/* MODALS */
+.bk{position:fixed;inset:0;background:rgba(10,14,26,0.45);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.2s;backdrop-filter:blur(3px);}
+.bk.on{opacity:1;pointer-events:all;}
+.modal{background:var(--white);border-radius:var(--r3);padding:28px;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.15),0 0 0 1px var(--border);transform:translateY(12px) scale(0.98);transition:transform 0.2s cubic-bezier(0.22,1,0.36,1);}
+.bk.on .modal{transform:none;}
+.modal-lg{max-width:720px;}
+.modal-xl{max-width:920px;}
+.mhd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;}
+.mttl{font-size:20px;font-weight:800;color:var(--text);letter-spacing:-0.4px;}
+.msub{font-size:12.5px;color:var(--text3);margin-top:3px;}
+.mclose{width:30px;height:30px;border-radius:8px;background:var(--canvas);border:1px solid var(--border);cursor:pointer;font-size:15px;color:var(--text3);display:flex;align-items:center;justify-content:center;transition:all 0.14s;flex-shrink:0;font-family:'Figtree',sans-serif;}
+.mclose:hover{background:var(--border);color:var(--text);}
+.mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--border);}
+
+/* ALERTS */
+.alert{border-radius:var(--r);padding:12px 14px;font-size:12.5px;line-height:1.65;margin-bottom:12px;}
+.alert-lbl{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:4px;}
+.alert-blue{background:var(--blue-pale);border:1px solid var(--blue-mid);color:var(--blue);}
+.alert-amber{background:var(--amber-light);border:1px solid var(--amber-mid);color:#a06000;}
+.alert-red{background:var(--red-light);border:1px solid var(--red-mid);color:var(--red);}
+.alert-green{background:var(--green-light);border:1px solid var(--green-mid);color:#007a55;}
+
+/* TAGS */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;}
+.tag{padding:5px 12px;border-radius:var(--r-pill);cursor:pointer;font-size:12px;font-weight:600;background:var(--canvas);border:1.5px solid var(--border);color:var(--text3);transition:all 0.14s;user-select:none;}
+.tag:hover{border-color:var(--blue);}
+.tag.on{background:var(--blue-light);border-color:var(--blue);color:var(--blue);}
+
+/* GRID HELPERS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.mb2{margin-bottom:12px;} .mb3{margin-bottom:18px;} .mt2{margin-top:12px;} .mt3{margin-top:18px;}
+
+/* TOAST */
+.t-shelf{position:fixed;bottom:22px;right:22px;z-index:9000;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--text);color:white;padding:12px 16px;border-radius:var(--r);font-size:13px;font-weight:500;box-shadow:0 4px 20px rgba(0,0,0,0.2);animation:tin 0.22s ease;display:flex;align-items:center;gap:8px;}
+.toast.s{background:var(--green);}
+.toast.e{background:var(--red);}
+.toast.w{background:var(--amber);}
+@keyframes tin{from{opacity:0;transform:translateX(12px);}to{opacity:1;transform:translateX(0);}}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:10px;}
+
+/* PRINT */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  body{background:white;overflow:auto;display:block;}
+  .sb,.topbar,.t-shelf,.mclose,.btn-outline,.btn-ghost,button{display:none!important;}
+  .main{overflow:visible;}
+  .content{overflow:visible;padding:0;}
+  .panel,.panel.on{display:block!important;}
+  .bk.on{position:static;background:none;padding:0;display:block;backdrop-filter:none;}
+  .modal,.modal-lg{max-width:none;box-shadow:none;border:none;transform:none;padding:16px;}
+  .card{box-shadow:none;border:1px solid #ddd;}
+  .form-block{background:#f0f5ff;border:1px solid #c2d8ff;}
+  .pb.sel{-webkit-print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="logo-row">
+      <!-- LOGO MARK: Rehabilitation person in motion -->
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="5.5" r="2.5" fill="white"/>
+          <path d="M11 8.5V14" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M11 10 L7 7.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M11 10 L15 7.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M11 14 L8.5 18" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M11 14 L14 18" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M5 11 Q8 9 11 10.5 Q14 12 17 9.5" stroke="rgba(255,255,255,0.4)" stroke-width="1" stroke-dasharray="2 1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="logo-wordmark">
+        <div class="logo-name">Prime<span>Motion</span></div>
+        <div class="logo-tagline">Rehab Platform</div>
+      </div>
+    </div>
+    <!-- DR KUBERAN CARD -->
+    <div class="dr-card">
+      <div class="dr-av">KP</div>
+      <div class="dr-info">
+        <div class="dr-name">Dr. Kuberan PT</div>
+        <div class="dr-role">Sports Physiotherapy</div>
+      </div>
+    </div>
+    <div class="ai-row" onclick="openM('settings-modal')">
+      <div class="ai-dot" id="ai-dot"></div>
+      <div class="ai-label" id="ai-label">AI not connected · click to configure</div>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="nav-grp">
+      <div class="nav-grp-lbl">Overview</div>
+      <button class="nb on" onclick="goTo('dashboard')"><div class="nb-ic">📊</div>Dashboard</button>
+    </div>
+    <div class="nav-grp">
+      <div class="nav-grp-lbl">Clinical</div>
+      <button class="nb" onclick="goTo('patients')"><div class="nb-ic">👥</div>Patients<span class="nb-pill" id="nc-p">0</span></button>
+      <button class="nb" onclick="goTo('assessment')"><div class="nb-ic">📋</div>Assessment</button>
+      <button class="nb" onclick="goTo('exercises')"><div class="nb-ic">🏋️</div>Exercise Library<span class="nb-pill" id="nc-e">0</span></button>
+    </div>
+    <div class="nav-grp">
+      <div class="nav-grp-lbl">Practice</div>
+      <button class="nb" onclick="goTo('telerehab')"><div class="nb-ic">📹</div>Tele-Rehab<span class="nb-pill" id="nc-t">0</span></button>
+      <button class="nb" onclick="goTo('appointments')"><div class="nb-ic">📅</div>Appointments<span class="nb-pill" id="nc-a">0</span></button>
+    </div>
+    <div class="nav-grp">
+      <div class="nav-grp-lbl">Knowledge</div>
+      <button class="nb" onclick="goTo('guidelines')"><div class="nb-ic">🔬</div>EBP Guidelines</button>
+      <button class="nb" onclick="goTo('articles')"><div class="nb-ic">📰</div>Articles<span class="nb-pill" id="nc-ar">0</span></button>
+    </div>
+  </nav>
+
+  <div class="sb-foot">
+    <button class="sb-settings" onclick="openM('settings-modal')">⚙️ Settings &amp; API Key</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="tb-heading" id="pg-t">Dashboard</div>
+      <div class="tb-sub" id="pg-s">Welcome back, Dr. Kuberan — Prime Motion Rehab</div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-date" id="tb-dt"></div>
+      <button class="btn btn-outline btn-sm btn-pill" onclick="openM('add-patient-modal')">＋ Patient</button>
+      <button class="btn btn-blue btn-sm btn-pill" onclick="openM('add-appt-modal')">＋ Appointment</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══ DASHBOARD ══ -->
+    <div class="panel on" id="panel-dashboard">
+      <!-- Pastel illustration hero row -->
+      <div style="background:linear-gradient(135deg,var(--blue) 0%,#0044CC 100%);border-radius:var(--r2);padding:24px 28px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;">
+        <div style="position:absolute;top:-30px;right:-30px;width:160px;height:160px;background:rgba(255,255,255,0.06);border-radius:50%;"></div>
+        <div style="position:absolute;bottom:-40px;right:100px;width:100px;height:100px;background:rgba(255,255,255,0.04);border-radius:50%;"></div>
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.6);margin-bottom:6px;">Prime Motion Rehab</div>
+          <div style="font-size:22px;font-weight:800;color:white;letter-spacing:-0.5px;margin-bottom:4px;">Good day, Dr. Kuberan 👋</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.7);font-weight:400;">Sports Physiotherapy · Clinical Management Platform</div>
+        </div>
+        <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.35;flex-shrink:0;">
+          <circle cx="60" cy="22" r="14" fill="white"/>
+          <path d="M60 36V58" stroke="white" stroke-width="6" stroke-linecap="round"/>
+          <path d="M60 44 L38 34" stroke="white" stroke-width="6" stroke-linecap="round"/>
+          <path d="M60 44 L82 34" stroke="white" stroke-width="6" stroke-linecap="round"/>
+          <path d="M60 58 L46 78" stroke="white" stroke-width="6" stroke-linecap="round"/>
+          <path d="M60 58 L75 78" stroke="white" stroke-width="6" stroke-linecap="round"/>
+          <path d="M20 48 Q38 38 60 42 Q82 46 100 36" stroke="white" stroke-width="2" stroke-dasharray="4 3" fill="none" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <div class="stats-row">
+        <!-- SVG pastel illustrations per stat -->
+        <div class="stat" onclick="goTo('patients')" style="cursor:pointer;">
+          <div class="stat-ill">
+            <svg width="40" height="32" viewBox="0 0 40 32" fill="none"><circle cx="14" cy="10" r="6" fill="#C2D8FF"/><circle cx="26" cy="10" r="6" fill="#E8F1FF"/><path d="M2 30 Q2 22 14 22 Q20 22 20 26 Q20 22 26 22 Q38 22 38 30" stroke="#0061FF" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </div>
+          <div class="stat-n" id="s-pts">0</div>
+          <div class="stat-l">Total Patients</div>
+        </div>
+        <div class="stat" onclick="goTo('appointments')" style="cursor:pointer;">
+          <div class="stat-ill">
+            <svg width="40" height="32" viewBox="0 0 40 32" fill="none"><rect x="4" y="6" width="32" height="24" rx="4" fill="#E8F1FF"/><rect x="4" y="6" width="32" height="8" rx="4" fill="#C2D8FF"/><line x1="13" y1="2" x2="13" y2="10" stroke="#0061FF" stroke-width="2" stroke-linecap="round"/><line x1="27" y1="2" x2="27" y2="10" stroke="#0061FF" stroke-width="2" stroke-linecap="round"/><rect x="9" y="18" width="6" height="5" rx="1" fill="#0061FF"/><rect x="17" y="18" width="6" height="5" rx="1" fill="#0061FF" opacity="0.4"/></svg>
+          </div>
+          <div class="stat-n" id="s-appts">0</div>
+          <div class="stat-l">Appointments</div>
+        </div>
+        <div class="stat" onclick="goTo('assessment')" style="cursor:pointer;">
+          <div class="stat-ill">
+            <svg width="40" height="32" viewBox="0 0 40 32" fill="none"><rect x="6" y="2" width="28" height="28" rx="4" fill="#E8F1FF"/><rect x="6" y="2" width="28" height="7" rx="4" fill="#C2D8FF"/><line x1="12" y1="15" x2="28" y2="15" stroke="#0061FF" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="20" x2="22" y2="20" stroke="#0061FF" stroke-width="2" stroke-linecap="round" opacity="0.5"/><circle cx="12" cy="15" r="1.5" fill="#0061FF"/><circle cx="12" cy="20" r="1.5" fill="#0061FF" opacity="0.5"/></svg>
+          </div>
+          <div class="stat-n" id="s-ass">0</div>
+          <div class="stat-l">Assessments</div>
+        </div>
+        <div class="stat" onclick="goTo('exercises')" style="cursor:pointer;">
+          <div class="stat-ill">
+            <svg width="40" height="32" viewBox="0 0 40 32" fill="none"><rect x="2" y="13" width="8" height="6" rx="3" fill="#C2D8FF"/><rect x="30" y="13" width="8" height="6" rx="3" fill="#C2D8FF"/><rect x="10" y="10" width="5" height="12" rx="2.5" fill="#0061FF"/><rect x="25" y="10" width="5" height="12" rx="2.5" fill="#0061FF"/><rect x="15" y="14" width="10" height="4" rx="2" fill="#0061FF" opacity="0.4"/></svg>
+          </div>
+          <div class="stat-n" id="s-exs">0</div>
+          <div class="stat-l">Exercise Plans</div>
+        </div>
+      </div>
+
+      <div class="g2" style="gap:18px;">
+        <div>
+          <div class="card mb3">
+            <div class="card-hd"><div><div class="card-title">Upcoming Appointments</div><div class="card-sub">Next sessions scheduled</div></div><button class="btn btn-ghost btn-sm" onclick="goTo('appointments')">View all →</button></div>
+            <div class="card-body" id="dash-appts"><div class="empty" style="padding:30px 0;"><svg width="60" height="50" viewBox="0 0 60 50" fill="none" style="margin-bottom:10px;"><rect x="6" y="8" width="48" height="38" rx="6" fill="#E8F1FF"/><rect x="6" y="8" width="48" height="12" rx="6" fill="#C2D8FF"/><line x1="20" y1="3" x2="20" y2="14" stroke="#0061FF" stroke-width="2.5" stroke-linecap="round"/><line x1="40" y1="3" x2="40" y2="14" stroke="#0061FF" stroke-width="2.5" stroke-linecap="round"/></svg><div class="empty-title" style="font-size:13px;">No upcoming appointments</div></div></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title">Recent Patients</div><div class="card-sub">Latest additions</div></div><button class="btn btn-ghost btn-sm" onclick="goTo('patients')">View all →</button></div>
+            <div class="card-body" id="dash-pats"><div class="empty" style="padding:30px 0;"><svg width="60" height="48" viewBox="0 0 60 48" fill="none" style="margin-bottom:10px;"><circle cx="22" cy="16" r="9" fill="#C2D8FF"/><circle cx="38" cy="16" r="9" fill="#E8F1FF"/><path d="M4 46 Q4 34 22 34 Q30 34 30 40 Q30 34 38 34 Q56 34 56 46" stroke="#0061FF" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><div class="empty-title" style="font-size:13px;">No patients yet</div></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card mb3">
+            <div class="card-hd"><div class="card-title">Quick Actions</div></div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+              <button class="btn btn-blue btn-full" style="justify-content:flex-start;gap:10px;" onclick="goTo('assessment')"><span>📋</span> New Assessment Form</button>
+              <button class="btn btn-outline btn-full" style="justify-content:flex-start;gap:10px;" onclick="openM('ai-ex-modal')"><span>✨</span> AI Exercise Plan</button>
+              <button class="btn btn-outline btn-full" style="justify-content:flex-start;gap:10px;" onclick="openM('add-sess-modal')"><span>📹</span> Schedule Tele-Rehab</button>
+              <button class="btn btn-outline btn-full" style="justify-content:flex-start;gap:10px;" onclick="goTo('guidelines')"><span>🔬</span> EBP Guidelines</button>
+              <button class="btn btn-outline btn-full" style="justify-content:flex-start;gap:10px;" onclick="openM('upload-art-modal')"><span>📰</span> Upload Article</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div class="card-title">Platform</div></div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--canvas);border-radius:var(--r);border:1px solid var(--border);"><span style="font-size:12.5px;font-weight:600;color:var(--text2);">💾 Offline Storage</span><span class="badge badge-green">Ready</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--canvas);border-radius:var(--r);border:1px solid var(--border);"><span style="font-size:12.5px;font-weight:600;color:var(--text2);">🤖 AI Engine</span><span class="badge" id="ai-badge">Not Connected</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--canvas);border-radius:var(--r);border:1px solid var(--border);"><span style="font-size:12.5px;font-weight:600;color:var(--text2);">🖨 Print / PDF</span><span class="badge badge-green">Available</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--canvas);border-radius:var(--r);border:1px solid var(--border);"><span style="font-size:12.5px;font-weight:600;color:var(--text2);">📰 Article Storage</span><span class="badge badge-green">Offline</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PATIENTS ══ -->
+    <div class="panel" id="panel-patients">
+      <div class="sec-hd"><div><div class="sec-title">Patients</div><div class="sec-sub">Manage all patient profiles and clinical records</div></div><button class="btn btn-blue btn-pill" onclick="openM('add-patient-modal')">＋ Add Patient</button></div>
+      <div class="srch"><span class="srch-ic">🔍</span><input placeholder="Search by name, condition, phone…" oninput="renderPats(this.value)"/></div>
+      <div id="pat-cnt"></div>
+    </div>
+
+    <!-- ══ ASSESSMENT ══ -->
+    <div class="panel" id="panel-assessment">
+      <div class="sec-hd">
+        <div><div class="sec-title">Assessment Form</div><div class="sec-sub">SOAP — Subjective · Objective · Analysis · Plan</div></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost" onclick="window.print()">🖨 Print</button>
+          <button class="btn btn-outline" onclick="clearAx()">🗑 Clear</button>
+          <button class="btn btn-blue btn-pill" onclick="saveAx()">💾 Save</button>
+        </div>
+      </div>
+      <div class="fg" style="max-width:340px;margin-bottom:20px;"><label>Link to Patient</label><select class="fc" id="ax-pat"><option value="">Select patient…</option></select></div>
+
+      <!-- SUBJECTIVE -->
+      <div class="form-block">
+        <div class="form-block-title">🗣 S — Subjective</div>
+        <div class="fg3"><div class="fg" style="margin:0;"><label>Date *</label><input class="fc" id="ax-dt" type="date"/></div><div class="fg" style="margin:0;"><label>Session Type</label><select class="fc" id="ax-type"><option>Initial Assessment</option><option>Follow-up</option><option>Discharge</option><option>Tele-Rehab</option><option>Review</option></select></div><div class="fg" style="margin:0;"><label>Referred By</label><input class="fc" id="ax-ref" placeholder="GP, specialist, self…"/></div></div>
+        <div class="fg mt2"><label>Chief Complaint</label><input class="fc" id="ax-cc" placeholder="Patient's presenting complaint in their own words…"/></div>
+        <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Onset &amp; Duration</label><input class="fc" id="ax-onset" placeholder="e.g. Sudden 3 weeks ago…"/></div><div class="fg" style="margin:0;"><label>Mechanism of Injury</label><input class="fc" id="ax-moi" placeholder="Twisting, overuse, insidious…"/></div></div>
+        <div class="fg mt2"><label>Pain Score (0=none · 10=worst imaginable)</label>
+          <div class="pain-row">
+            <div class="pb ps-0" onclick="selP(0)">0</div><div class="pb ps-1" onclick="selP(1)">1</div><div class="pb ps-2" onclick="selP(2)">2</div><div class="pb ps-3" onclick="selP(3)">3</div><div class="pb ps-4" onclick="selP(4)">4</div><div class="pb ps-5" onclick="selP(5)">5</div><div class="pb ps-6" onclick="selP(6)">6</div><div class="pb ps-7" onclick="selP(7)">7</div><div class="pb ps-8" onclick="selP(8)">8</div><div class="pb ps-9" onclick="selP(9)">9</div><div class="pb ps-10" onclick="selP(10)">10</div>
+          </div><input type="hidden" id="ax-pain" value=""/>
+        </div>
+        <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Pain Quality</label><input class="fc" id="ax-pq" placeholder="Sharp, dull, burning, aching…"/></div><div class="fg" style="margin:0;"><label>24-Hr Behaviour</label><input class="fc" id="ax-24h" placeholder="Morning, night, constant…"/></div></div>
+        <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Aggravating Factors</label><input class="fc" id="ax-agg" placeholder="Activities worsening pain…"/></div><div class="fg" style="margin:0;"><label>Easing Factors</label><input class="fc" id="ax-ease" placeholder="Activities easing pain…"/></div></div>
+        <div class="fg mt2"><label>PMHx / Surgical History</label><textarea class="fc" id="ax-pmhx" placeholder="Relevant medical history, previous surgeries, comorbidities…" style="min-height:58px;"></textarea></div>
+        <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Current Medications</label><textarea class="fc" id="ax-meds" style="min-height:52px;" placeholder="List medications…"></textarea></div><div class="fg" style="margin:0;"><label>Social / Occupation</label><textarea class="fc" id="ax-soc" style="min-height:52px;" placeholder="Work, sport, lifestyle…"></textarea></div></div>
+        <div class="fg mt2"><label>Patient Goals</label><input class="fc" id="ax-pgoals" placeholder="What does the patient want to achieve?"/></div>
+      </div>
+
+      <!-- OBJECTIVE -->
+      <div class="form-block">
+        <div class="form-block-title">🔎 O — Objective</div>
+        <div class="fg3"><div class="fg" style="margin:0;"><label>Posture</label><input class="fc" id="ax-post" placeholder="Antalgic, kyphosis…"/></div><div class="fg" style="margin:0;"><label>Gait</label><input class="fc" id="ax-gait" placeholder="Antalgic, guarded…"/></div><div class="fg" style="margin:0;"><label>Swelling</label><input class="fc" id="ax-sw" placeholder="Pitting, localised…"/></div></div>
+        <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>ROM Active</label><textarea class="fc" id="ax-roma" placeholder="Flexion, extension — degrees + pain…" style="min-height:68px;"></textarea></div><div class="fg" style="margin:0;"><label>ROM Passive &amp; End-Feel</label><textarea class="fc" id="ax-romp" placeholder="PROM findings, end-feel quality…" style="min-height:68px;"></textarea></div></div>
+        <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Muscle Strength (MMT /5)</label><textarea class="fc" id="ax-mmt" placeholder="e.g. Quads 3/5 L, Hamstrings 4/5 L…" style="min-height:68px;"></textarea></div><div class="fg" style="margin:0;"><label>Neurological</label><textarea class="fc" id="ax-neuro" placeholder="Sensation, reflexes, dermatomal…" style="min-height:68px;"></textarea></div></div>
+        <div class="fg mt2"><label>Special Tests</label><textarea class="fc" id="ax-spec" placeholder="Orthopaedic special tests &amp; results (e.g. Lachman +ve, SLRT +ve 40°)…" style="min-height:60px;"></textarea></div>
+        <div class="fg mt2"><label>Palpation</label><textarea class="fc" id="ax-palp" placeholder="Tenderness, trigger points, muscle guarding…" style="min-height:58px;"></textarea></div>
+        <div class="fg mt2"><label>Functional Assessment</label><textarea class="fc" id="ax-func" placeholder="ADL limitations, occupational / sport-specific tasks…" style="min-height:58px;"></textarea></div>
+      </div>
+
+      <!-- ANALYSIS & PLAN -->
+      <div class="form-block">
+        <div class="form-block-title">📝 A &amp; P — Analysis &amp; Plan</div>
+        <div class="fg"><label>Clinical Impression / Diagnosis</label><textarea class="fc" id="ax-imp" placeholder="Working diagnosis, differential, clinical reasoning…" style="min-height:68px;"></textarea></div>
+        <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Short-Term Goals (0–6 wks)</label><textarea class="fc" id="ax-stg" placeholder="SMART goals…" style="min-height:62px;"></textarea></div><div class="fg" style="margin:0;"><label>Long-Term Goals (6–12+ wks)</label><textarea class="fc" id="ax-ltg" placeholder="Return to function, sport, work…" style="min-height:62px;"></textarea></div></div>
+        <div class="fg mt2"><label>Treatment Plan &amp; Interventions</label><textarea class="fc" id="ax-plan" placeholder="Manual therapy, exercise prescription, modalities, patient education…" style="min-height:68px;"></textarea></div>
+        <div class="fg3 mt2"><div class="fg" style="margin:0;"><label>Frequency</label><input class="fc" id="ax-freq" placeholder="2× per week for 6 weeks"/></div><div class="fg" style="margin:0;"><label>Prognosis</label><select class="fc" id="ax-prog"><option>Excellent</option><option>Good</option><option>Fair</option><option>Guarded</option><option>Poor</option></select></div><div class="fg" style="margin:0;"><label>Review Date</label><input class="fc" id="ax-rev" type="date"/></div></div>
+        <div class="fg mt2"><label>Clinician Notes</label><textarea class="fc" id="ax-notes" placeholder="Additional observations, home exercise compliance, patient education given…" style="min-height:58px;"></textarea></div>
+      </div>
+      <div id="saved-ax" style="margin-top:20px;"></div>
+    </div>
+
+    <!-- ══ EXERCISES ══ -->
+    <div class="panel" id="panel-exercises">
+      <div class="sec-hd"><div><div class="sec-title">Exercise Library</div><div class="sec-sub">22 built-in clinical exercises + custom offline library + AI-generated plans</div></div><div style="display:flex;gap:8px;"><button class="btn btn-outline btn-pill" onclick="openM('add-ex-modal')">＋ Custom</button><button class="btn btn-blue btn-pill" onclick="openM('ai-ex-modal')">✨ AI Plan</button></div></div>
+      <div class="tabs" id="ex-tabs">
+        <button class="tab on" onclick="swExTab('builtin')">Built-in Library</button>
+        <button class="tab" onclick="swExTab('custom')">My Exercises</button>
+        <button class="tab" onclick="swExTab('plans')">AI Plans</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+        <div class="srch" style="flex:1;min-width:180px;margin:0;"><span class="srch-ic">🔍</span><input id="ex-q" placeholder="Search exercises…" oninput="filterEx()"/></div>
+        <select class="fc" style="width:auto;min-width:145px;" id="ex-rg" onchange="filterEx()"><option value="">All Regions</option><option>Lower Back</option><option>Knee</option><option>Shoulder</option><option>Hip</option><option>Neck</option><option>Ankle</option><option>Wrist/Hand</option><option>Core</option><option>Full Body</option></select>
+        <select class="fc" style="width:auto;min-width:130px;" id="ex-tp" onchange="filterEx()"><option value="">All Types</option><option>Strength</option><option>Mobility</option><option>Stability</option><option>Stretching</option><option>Functional</option><option>Neuromuscular</option></select>
+      </div>
+      <div id="ex-builtin" class="ex-grid"></div>
+      <div id="ex-custom" class="ex-grid" style="display:none;"></div>
+      <div id="ex-plans" style="display:none;"></div>
+    </div>
+
+    <!-- ══ TELE-REHAB ══ -->
+    <div class="panel" id="panel-telerehab">
+      <div class="sec-hd"><div><div class="sec-title">Tele-Rehab</div><div class="sec-sub">Online consultation sessions via video platforms</div></div><button class="btn btn-blue btn-pill" onclick="openM('add-sess-modal')">＋ Schedule Session</button></div>
+      <div class="tabs" id="tr-tabs">
+        <button class="tab on" onclick="swTRTab('active')">Active</button>
+        <button class="tab" onclick="swTRTab('completed')">Completed</button>
+        <button class="tab" onclick="swTRTab('all')">All</button>
+      </div>
+      <div id="sess-cnt" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+
+    <!-- ══ APPOINTMENTS ══ -->
+    <div class="panel" id="panel-appointments">
+      <div class="sec-hd"><div><div class="sec-title">Appointments</div><div class="sec-sub">Manage your booking schedule</div></div><button class="btn btn-blue btn-pill" onclick="openM('add-appt-modal')">＋ Book</button></div>
+      <div class="tabs" id="appt-tabs">
+        <button class="tab on" onclick="swApptTab('all')">All</button>
+        <button class="tab" onclick="swApptTab('Scheduled')">Scheduled</button>
+        <button class="tab" onclick="swApptTab('Confirmed')">Confirmed</button>
+        <button class="tab" onclick="swApptTab('Completed')">Completed</button>
+      </div>
+      <div id="appt-cnt"></div>
+    </div>
+
+    <!-- ══ GUIDELINES ══ -->
+    <div class="panel" id="panel-guidelines">
+      <div class="sec-hd"><div><div class="sec-title">Evidence-Based Practice Guidelines</div><div class="sec-sub">Clinical guidelines from current best evidence — always offline</div></div></div>
+      <div class="srch"><span class="srch-ic">🔍</span><input placeholder="Search by condition, region…" oninput="filterGL(this.value)"/></div>
+      <div class="g3" id="gl-grid"></div>
+    </div>
+
+    <!-- ══ ARTICLES ══ -->
+    <div class="panel" id="panel-articles">
+      <div class="sec-hd"><div><div class="sec-title">Clinical Articles</div><div class="sec-sub">Upload &amp; store research papers locally — 100% offline access</div></div><button class="btn btn-blue btn-pill" onclick="openM('upload-art-modal')">＋ Upload Article</button></div>
+      <div class="srch"><span class="srch-ic">🔍</span><input placeholder="Search articles by title, author, topic…" oninput="filterArt(this.value)"/></div>
+      <div id="art-cnt"></div>
+    </div>
+
+  </div>
+</main>
+<div class="t-shelf" id="t-shelf"></div>
+
+
+<!-- ══════ MODALS ══════ -->
+<!-- SETTINGS -->
+<div class="bk" id="settings-modal"><div class="modal">
+  <div class="mhd"><div><div class="mttl">Settings</div><div class="msub">Configure Dr. Kuberan's Prime Motion Rehab platform</div></div><button class="mclose" onclick="closeM('settings-modal')">✕</button></div>
+  <div class="fg"><label>Anthropic API Key (AI features)</label><input class="fc" id="s-api" type="password" placeholder="sk-ant-api03-…"/><div style="font-size:11px;color:var(--text3);margin-top:5px;line-height:1.65;">Free key at <a href="https://console.anthropic.com" target="_blank" style="color:var(--blue);">console.anthropic.com</a> — stored only on your device.</div></div>
+  <div class="divider"></div>
+  <div class="fg2"><div class="fg" style="margin:0;"><label>Clinician</label><input class="fc" id="s-clin" value="Dr. Kuberan PT"/></div><div class="fg" style="margin:0;"><label>Qualifications</label><input class="fc" id="s-quals" placeholder="BPhty, FACP…"/></div></div>
+  <div class="fg mt2"><label>Practice Name</label><input class="fc" id="s-prac" value="Prime Motion Rehab"/></div>
+  <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Phone / Email</label><input class="fc" id="s-contact" placeholder="+61 2 9000 0000"/></div><div class="fg" style="margin:0;"><label>Address</label><input class="fc" id="s-addr" placeholder="Clinic address…"/></div></div>
+  <div class="mfoot"><button class="btn btn-outline" onclick="closeM('settings-modal')">Cancel</button><button class="btn btn-blue" onclick="saveSt()">Save Settings</button></div>
+</div></div>
+
+<!-- ADD PATIENT -->
+<div class="bk" id="add-patient-modal"><div class="modal modal-lg">
+  <div class="mhd"><div><div class="mttl">Add Patient</div><div class="msub">Complete patient profile for Dr. Kuberan's records</div></div><button class="mclose" onclick="closeM('add-patient-modal')">✕</button></div>
+  <div class="fg2"><div class="fg" style="margin:0;"><label>First Name *</label><input class="fc" id="p-fn" placeholder="Alex"/></div><div class="fg" style="margin:0;"><label>Last Name *</label><input class="fc" id="p-ln" placeholder="Morgan"/></div></div>
+  <div class="fg3 mt2"><div class="fg" style="margin:0;"><label>Date of Birth</label><input class="fc" id="p-dob" type="date"/></div><div class="fg" style="margin:0;"><label>Gender</label><select class="fc" id="p-gen"><option value="">—</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select></div><div class="fg" style="margin:0;"><label>ID / Medicare</label><input class="fc" id="p-id" placeholder="Optional"/></div></div>
+  <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Phone *</label><input class="fc" id="p-ph" placeholder="+61 400 000 000"/></div><div class="fg" style="margin:0;"><label>Email</label><input class="fc" id="p-em" type="email" placeholder="patient@email.com"/></div></div>
+  <div class="fg mt2"><label>Address</label><input class="fc" id="p-addr" placeholder="Street, Suburb, State Postcode"/></div>
+  <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Referring GP</label><input class="fc" id="p-gp" placeholder="Dr. Name, Practice"/></div><div class="fg" style="margin:0;"><label>Sport / Activity Level</label><input class="fc" id="p-sport" placeholder="e.g. Marathon runner, recreational football…"/></div></div>
+  <div class="fg mt2"><label>Primary Condition / Complaint</label><input class="fc" id="p-cond" placeholder="e.g. Post-op ACL, chronic lower back pain…"/></div>
+  <div class="fg mt2"><label>Medical History &amp; Comorbidities</label><textarea class="fc" id="p-hx" placeholder="Relevant history, medications, allergies…" style="min-height:60px;"></textarea></div>
+  <div class="mfoot"><button class="btn btn-outline" onclick="closeM('add-patient-modal')">Cancel</button><button class="btn btn-blue" onclick="savePat()">Save Patient</button></div>
+</div></div>
+
+<!-- VIEW PATIENT -->
+<div class="bk" id="view-pat-modal"><div class="modal modal-lg">
+  <div class="mhd"><div><div class="mttl" id="vp-nm">Patient</div><div class="msub" id="vp-sb"></div></div><button class="mclose" onclick="closeM('view-pat-modal')">✕</button></div>
+  <div id="vp-cnt"></div>
+  <div class="mfoot"><button class="btn btn-red btn-sm" onclick="delVPat()">Delete Patient</button><button class="btn btn-outline" onclick="closeM('view-pat-modal')">Close</button></div>
+</div></div>
+
+<!-- ADD APPOINTMENT -->
+<div class="bk" id="add-appt-modal"><div class="modal modal-lg">
+  <div class="mhd"><div><div class="mttl">Book Appointment</div></div><button class="mclose" onclick="closeM('add-appt-modal')">✕</button></div>
+  <div class="fg"><label>Patient *</label><select class="fc" id="ap-pt"><option value="">Select patient…</option></select></div>
+  <div class="fg3 mt2"><div class="fg" style="margin:0;"><label>Date *</label><input class="fc" id="ap-dt" type="date"/></div><div class="fg" style="margin:0;"><label>Time *</label><input class="fc" id="ap-tm" type="time"/></div><div class="fg" style="margin:0;"><label>Duration (min)</label><input class="fc" id="ap-dur" type="number" value="60" min="15" step="15"/></div></div>
+  <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Type</label><select class="fc" id="ap-ty"><option>Initial Assessment</option><option>Follow-up</option><option>Tele-Rehab</option><option>Sports Physio</option><option>Discharge</option><option>Review</option><option>Group Session</option></select></div><div class="fg" style="margin:0;"><label>Status</label><select class="fc" id="ap-st"><option>Scheduled</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option><option>DNA</option></select></div></div>
+  <div class="fg mt2"><label>Notes</label><textarea class="fc" id="ap-nt" style="min-height:55px;" placeholder="Appointment notes…"></textarea></div>
+  <div class="mfoot"><button class="btn btn-outline" onclick="closeM('add-appt-modal')">Cancel</button><button class="btn btn-blue" onclick="saveAppt()">Book Appointment</button></div>
+</div></div>
+
+<!-- ADD SESSION -->
+<div class="bk" id="add-sess-modal"><div class="modal modal-lg">
+  <div class="mhd"><div><div class="mttl">Schedule Tele-Rehab</div></div><button class="mclose" onclick="closeM('add-sess-modal')">✕</button></div>
+  <div class="fg2"><div class="fg" style="margin:0;"><label>Patient *</label><select class="fc" id="tr-pt"><option value="">Select patient…</option></select></div><div class="fg" style="margin:0;"><label>Platform</label><select class="fc" id="tr-pl"><option>Zoom</option><option>Microsoft Teams</option><option>Google Meet</option><option>Doxy.me</option><option>Telehealth.us</option><option>FaceTime</option><option>WhatsApp Video</option><option>Other</option></select></div></div>
+  <div class="fg3 mt2"><div class="fg" style="margin:0;"><label>Date &amp; Time</label><input class="fc" id="tr-dt" type="datetime-local"/></div><div class="fg" style="margin:0;"><label>Duration (min)</label><input class="fc" id="tr-dur" type="number" value="60" min="15"/></div><div class="fg" style="margin:0;"><label>Status</label><select class="fc" id="tr-st"><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select></div></div>
+  <div class="fg mt2"><label>Meeting Link *</label><input class="fc" id="tr-lk" placeholder="https://zoom.us/j/123456789…"/></div>
+  <div class="fg mt2"><label>Session Agenda / Notes</label><textarea class="fc" id="tr-nt" style="min-height:55px;" placeholder="What to cover in this session…"></textarea></div>
+  <div class="mfoot"><button class="btn btn-outline" onclick="closeM('add-sess-modal')">Cancel</button><button class="btn btn-blue" onclick="saveSess()">Save Session</button></div>
+</div></div>
+
+<!-- ADD EXERCISE -->
+<div class="bk" id="add-ex-modal"><div class="modal modal-lg">
+  <div class="mhd"><div><div class="mttl">Add Custom Exercise</div><div class="msub">Save to your offline exercise library</div></div><button class="mclose" onclick="closeM('add-ex-modal')">✕</button></div>
+  <div class="fg2"><div class="fg" style="margin:0;"><label>Exercise Name *</label><input class="fc" id="ex-nm" placeholder="e.g. Quad Sets"/></div><div class="fg" style="margin:0;"><label>Category</label><select class="fc" id="ex-cat"><option>Strength</option><option>Mobility</option><option>Stability</option><option>Stretching</option><option>Functional</option><option>Neuromuscular</option></select></div></div>
+  <div class="fg3 mt2"><div class="fg" style="margin:0;"><label>Body Region</label><select class="fc" id="ex-rg2"><option>Lower Back</option><option>Knee</option><option>Shoulder</option><option>Hip</option><option>Neck</option><option>Ankle</option><option>Core</option><option>Full Body</option></select></div><div class="fg" style="margin:0;"><label>Dosage (Sets×Reps)</label><input class="fc" id="ex-dos" placeholder="3×15"/></div><div class="fg" style="margin:0;"><label>Frequency</label><input class="fc" id="ex-frq" placeholder="Daily / 3× per week"/></div></div>
+  <div class="fg mt2"><label>Instructions</label><textarea class="fc" id="ex-ins" placeholder="Step-by-step patient instructions…" style="min-height:78px;"></textarea></div>
+  <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Video URL (optional)</label><input class="fc" id="ex-vid" placeholder="YouTube / Vimeo link…"/></div><div class="fg" style="margin:0;"><label>Progression Notes</label><input class="fc" id="ex-prg" placeholder="How to progress…"/></div></div>
+  <div class="mfoot"><button class="btn btn-outline" onclick="closeM('add-ex-modal')">Cancel</button><button class="btn btn-blue" onclick="saveEx()">Save Exercise</button></div>
+</div></div>
+
+<!-- AI EXERCISE PLAN -->
+<div class="bk" id="ai-ex-modal"><div class="modal modal-xl">
+  <div class="mhd"><div><div class="mttl">✨ AI Exercise Plan Generator</div><div class="msub">Dr. Kuberan's personalised AI-powered rehabilitation prescription</div></div><button class="mclose" onclick="closeM('ai-ex-modal')">✕</button></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
+    <div>
+      <div class="fg"><label>Patient</label><select class="fc" id="ai-pt"><option value="">Unassigned / Generic</option></select></div>
+      <div class="fg"><label>Condition / Diagnosis *</label><input class="fc" id="ai-cond" placeholder="e.g. ACL reconstruction, chronic LBP…"/></div>
+      <div class="fg2"><div class="fg" style="margin:0;"><label>Phase</label><select class="fc" id="ai-ph"><option>Acute (Week 1-2)</option><option>Sub-Acute (Week 3-6)</option><option selected>Strengthening (Week 6-12)</option><option>Functional</option><option>Return to Sport</option><option>Maintenance</option></select></div><div class="fg" style="margin:0;"><label>Frequency</label><select class="fc" id="ai-fr"><option>Daily</option><option>2× per week</option><option selected>3× per week</option><option>4× per week</option></select></div></div>
+      <div class="fg"><label>Goals</label>
+        <div class="tag-row" id="ai-goal-tags">
+          <span class="tag on" data-v="Pain reduction" onclick="this.classList.toggle('on')">Pain reduction</span>
+          <span class="tag" data-v="Restore ROM" onclick="this.classList.toggle('on')">Restore ROM</span>
+          <span class="tag" data-v="Build strength" onclick="this.classList.toggle('on')">Build strength</span>
+          <span class="tag" data-v="Core stability" onclick="this.classList.toggle('on')">Core stability</span>
+          <span class="tag" data-v="Balance" onclick="this.classList.toggle('on')">Balance</span>
+          <span class="tag" data-v="Return to sport" onclick="this.classList.toggle('on')">Return to sport</span>
+          <span class="tag" data-v="Posture" onclick="this.classList.toggle('on')">Posture</span>
+          <span class="tag" data-v="Endurance" onclick="this.classList.toggle('on')">Endurance</span>
+        </div>
+      </div>
+      <div class="fg"><label>Equipment</label>
+        <div class="tag-row" id="ai-eq-tags">
+          <span class="tag on" data-v="Bodyweight" onclick="this.classList.toggle('on')">Bodyweight</span>
+          <span class="tag" data-v="Resistance bands" onclick="this.classList.toggle('on')">Bands</span>
+          <span class="tag" data-v="Dumbbells" onclick="this.classList.toggle('on')">Dumbbells</span>
+          <span class="tag" data-v="Gym machines" onclick="this.classList.toggle('on')">Gym</span>
+          <span class="tag" data-v="Swiss ball" onclick="this.classList.toggle('on')">Swiss ball</span>
+          <span class="tag" data-v="TRX" onclick="this.classList.toggle('on')">TRX</span>
+          <span class="tag" data-v="Hydrotherapy" onclick="this.classList.toggle('on')">Hydro</span>
+        </div>
+      </div>
+      <div class="fg"><label>Special Considerations</label><textarea class="fc" id="ai-nt" placeholder="Post-op status, age, comorbidities, sport-specific demands…" style="min-height:62px;"></textarea></div>
+      <div class="fg2"><div class="fg" style="margin:0;"><label>Plan Name</label><input class="fc" id="ai-nm" placeholder="Auto-generated if blank"/></div><div class="fg" style="margin:0;"><label>No. of Exercises</label><select class="fc" id="ai-cnt"><option value="5">5</option><option value="6">6</option><option value="7" selected>7</option><option value="8">8</option><option value="10">10</option></select></div></div>
+      <button class="btn btn-blue btn-full btn-lg" id="ai-gen-btn" onclick="genAI()">✨ Generate AI Plan</button>
+    </div>
+    <div style="background:var(--canvas);border:1.5px solid var(--border);border-radius:var(--r2);padding:20px;min-height:420px;overflow-y:auto;" id="ai-out">
+      <div class="empty"><svg width="64" height="52" viewBox="0 0 64 52" fill="none" style="margin-bottom:12px;"><rect x="4" y="4" width="56" height="44" rx="8" fill="#E8F1FF"/><rect x="4" y="4" width="56" height="14" rx="8" fill="#C2D8FF"/><rect x="12" y="24" width="30" height="3" rx="1.5" fill="#0061FF" opacity="0.3"/><rect x="12" y="31" width="22" height="3" rx="1.5" fill="#0061FF" opacity="0.2"/><rect x="12" y="38" width="26" height="3" rx="1.5" fill="#0061FF" opacity="0.15"/><circle cx="50" cy="38" r="10" fill="#0061FF"/><path d="M46 38l3 3 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="empty-title">AI Output</div><div class="empty-sub">Fill parameters and click Generate</div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- VIEW ASSESSMENT -->
+<div class="bk" id="view-ax-modal"><div class="modal modal-lg">
+  <div class="mhd"><div><div class="mttl">Assessment Record</div></div><button class="mclose" onclick="closeM('view-ax-modal')">✕</button></div>
+  <div id="vax-cnt"></div>
+  <div class="mfoot"><button class="btn btn-red btn-sm" onclick="delVAx()">Delete</button><button class="btn btn-outline" onclick="closeM('view-ax-modal')">Close</button></div>
+</div></div>
+
+<!-- UPLOAD ARTICLE -->
+<div class="bk" id="upload-art-modal"><div class="modal">
+  <div class="mhd"><div><div class="mttl">Upload Article</div><div class="msub">Stored locally on your device — offline access always</div></div><button class="mclose" onclick="closeM('upload-art-modal')">✕</button></div>
+  <div class="fg"><label>Article Title *</label><input class="fc" id="ar-ti" placeholder="e.g. Exercise Therapy in Knee OA — Systematic Review"/></div>
+  <div class="fg2"><div class="fg" style="margin:0;"><label>Author(s)</label><input class="fc" id="ar-au" placeholder="Smith J, Jones M"/></div><div class="fg" style="margin:0;"><label>Year</label><input class="fc" id="ar-yr" type="number" placeholder="2024"/></div></div>
+  <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Journal / Source</label><input class="fc" id="ar-jn" placeholder="Journal of Physiotherapy"/></div><div class="fg" style="margin:0;"><label>Category</label><select class="fc" id="ar-cat"><option>Systematic Review</option><option>RCT</option><option>Clinical Guideline</option><option>Meta-Analysis</option><option>Case Study</option><option>Narrative Review</option><option>Clinical Commentary</option></select></div></div>
+  <div class="fg2 mt2"><div class="fg" style="margin:0;"><label>Condition / Topic</label><input class="fc" id="ar-tp" placeholder="e.g. Knee OA, LBP…"/></div><div class="fg" style="margin:0;"><label>DOI / URL</label><input class="fc" id="ar-doi" placeholder="https://doi.org/…"/></div></div>
+  <div class="fg mt2"><label>Abstract / Summary</label><textarea class="fc" id="ar-abs" placeholder="Paste abstract or brief summary…" style="min-height:78px;"></textarea></div>
+  <div class="fg mt2"><label>Key Clinical Findings</label><textarea class="fc" id="ar-kf" placeholder="Clinical takeaway points…" style="min-height:58px;"></textarea></div>
+  <div class="fg mt2"><label>Attach File (PDF ≤4MB) — stored offline</label><input type="file" accept=".pdf,.txt,.doc,.docx" id="ar-file" style="padding:9px 12px;background:var(--canvas);border:1.5px dashed var(--border2);border-radius:var(--r);width:100%;cursor:pointer;font-size:13px;color:var(--text3);font-family:'Figtree',sans-serif;"/></div>
+  <div class="mfoot"><button class="btn btn-outline" onclick="closeM('upload-art-modal')">Cancel</button><button class="btn btn-blue" onclick="saveArt()">Save Offline</button></div>
+</div></div>
+
+<!-- VIEW GUIDELINE -->
+<div class="bk" id="view-gl-modal"><div class="modal modal-lg">
+  <div class="mhd"><div><div class="mttl" id="vgl-t">Guideline</div><div class="msub" id="vgl-s"></div></div><button class="mclose" onclick="closeM('view-gl-modal')">✕</button></div>
+  <div id="vgl-cnt"></div>
+  <div class="mfoot"><button class="btn btn-ghost" onclick="window.print()">🖨 Print</button><button class="btn btn-outline" onclick="closeM('view-gl-modal')">Close</button></div>
+</div></div>
+
+<script>
+// ─── DATA ───
+const D={
+  g:k=>{try{return JSON.parse(localStorage.getItem('pmrk_'+k)||'[]')}catch{return[]}},
+  s:(k,v)=>localStorage.setItem('pmrk_'+k,JSON.stringify(v)),
+  gv:k=>{try{return JSON.parse(localStorage.getItem('pmrk_'+k)||'null')}catch{return null}},
+  sv:(k,v)=>localStorage.setItem('pmrk_'+k,JSON.stringify(v))
+};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fmt=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
+const fmts=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+const fmtDT=d=>d?new Date(d).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+let vpId=null,vaxId=null,curExTab='builtin',curTRTab='active',curPain='';
+
+// ─── NAV ───
+const PAGES={
+  dashboard:['Dashboard','Welcome back, Dr. Kuberan — Prime Motion Rehab'],
+  patients:['Patients','Manage patient profiles and clinical records'],
+  assessment:['Assessment Form','SOAP — Comprehensive physiotherapy assessment'],
+  exercises:['Exercise Library','Built-in clinical exercises + custom offline library + AI plans'],
+  telerehab:['Tele-Rehab','Online consultation sessions via video platforms'],
+  appointments:['Appointments','Manage your booking schedule'],
+  guidelines:['EBP Guidelines','Evidence-based clinical guidelines — always offline'],
+  articles:['Clinical Articles','Upload & store research papers locally']
+};
+function goTo(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('panel-'+id).classList.add('on');
+  document.querySelectorAll('.nb').forEach(b=>{if(b.getAttribute('onclick')===`goTo('${id}')`)b.classList.add('on');});
+  const[t,s]=PAGES[id]||[id,''];
+  document.getElementById('pg-t').textContent=t;
+  document.getElementById('pg-s').textContent=s;
+  if(id==='patients')renderPats();
+  if(id==='exercises'){renderBI();renderCX();renderPlans();}
+  if(id==='telerehab')renderSess();
+  if(id==='appointments')renderAppts();
+  if(id==='guidelines')renderGL();
+  if(id==='articles')renderArt();
+  if(id==='dashboard')renderDash();
+  if(id==='assessment'){popAxPat();renderSavedAx();}
+}
+
+// ─── MODALS ───
+function openM(id){
+  if(['add-appt-modal','add-sess-modal','ai-ex-modal'].includes(id))popSelects();
+  if(id==='settings-modal')loadSt();
+  document.getElementById(id).classList.add('on');
+}
+function closeM(id){document.getElementById(id).classList.remove('on');}
+document.querySelectorAll('.bk').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on');}));
+function popSelects(){
+  const pts=D.g('patients');
+  const opts=pts.map(p=>`<option value="${p.id}">${p.firstName} ${p.lastName}</option>`).join('');
+  ['ap-pt','tr-pt'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML='<option value="">Select patient…</option>'+opts;});
+  const ai=document.getElementById('ai-pt');if(ai)ai.innerHTML='<option value="">Unassigned</option>'+opts;
+}
+function popAxPat(){
+  const pts=D.g('patients');
+  const el=document.getElementById('ax-pat');
+  if(el)el.innerHTML='<option value="">Select patient…</option>'+pts.map(p=>`<option value="${p.id}">${p.firstName} ${p.lastName}</option>`).join('');
+}
+
+// ─── SETTINGS ───
+function loadSt(){const s=D.gv('st')||{};['s-api','s-clin','s-quals','s-prac','s-contact','s-addr'].forEach(id=>{const e=document.getElementById(id);if(e&&s[id.replace('s-','')])e.value=s[id.replace('s-','')];});}
+function saveSt(){
+  const s={api:document.getElementById('s-api').value.trim(),clin:document.getElementById('s-clin').value.trim(),quals:document.getElementById('s-quals').value.trim(),prac:document.getElementById('s-prac').value.trim(),contact:document.getElementById('s-contact').value.trim(),addr:document.getElementById('s-addr').value.trim()};
+  D.sv('st',s);closeM('settings-modal');updAI();toast('Settings saved','s');
+}
+function updAI(){
+  const has=!!(D.gv('st')||{}).api;
+  document.getElementById('ai-dot').className='ai-dot'+(has?' on':'');
+  document.getElementById('ai-label').textContent=has?'AI connected · Dr. Kuberan':'AI not connected · click to configure';
+  const b=document.getElementById('ai-badge');if(b){b.className='badge '+(has?'badge-green':'badge-gray');b.textContent=has?'Connected':'Not Connected';}
+}
+
+// ─── PATIENTS ───
+function savePat(){
+  const fn=document.getElementById('p-fn').value.trim(),ln=document.getElementById('p-ln').value.trim();
+  if(!fn||!ln)return toast('First and last name required','e');
+  const p={id:uid(),firstName:fn,lastName:ln,dob:document.getElementById('p-dob').value,gender:document.getElementById('p-gen').value,idNo:document.getElementById('p-id').value,phone:document.getElementById('p-ph').value,email:document.getElementById('p-em').value,address:document.getElementById('p-addr').value,gp:document.getElementById('p-gp').value,sport:document.getElementById('p-sport').value,condition:document.getElementById('p-cond').value,history:document.getElementById('p-hx').value,createdAt:new Date().toISOString()};
+  const pts=D.g('patients');pts.push(p);D.s('patients',pts);
+  closeM('add-patient-modal');
+  ['p-fn','p-ln','p-ph','p-em','p-addr','p-gp','p-sport','p-cond','p-hx','p-id'].forEach(i=>{const e=document.getElementById(i);if(e)e.value='';});
+  document.getElementById('p-dob').value='';document.getElementById('p-gen').value='';
+  renderPats();updBdg();renderDash();toast('Patient added','s');
+}
+function renderPats(q=''){
+  const pts=D.g('patients').filter(p=>`${p.firstName} ${p.lastName} ${p.condition||''} ${p.phone||''}`.toLowerCase().includes(q.toLowerCase()));
+  const el=document.getElementById('pat-cnt');
+  if(!pts.length){el.innerHTML=`<div class="empty"><svg width="80" height="64" viewBox="0 0 80 64" fill="none"><circle cx="30" cy="22" r="12" fill="#C2D8FF"/><circle cx="52" cy="22" r="12" fill="#E8F1FF"/><path d="M6 62 Q6 46 30 46 Q40 46 40 54 Q40 46 52 46 Q74 46 74 62" stroke="#0061FF" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div class="empty-title">${q?'No patients found':'No patients yet'}</div><div class="empty-sub">${q?'Try different keywords':'Click "+ Add Patient" to add your first patient'}</div></div>`;return;}
+  el.innerHTML='<div class="p-list">'+pts.map(p=>{
+    const ini=(p.firstName[0]+(p.lastName[0]||'')).toUpperCase();
+    const age=p.dob?Math.floor((Date.now()-new Date(p.dob))/(365.25*864e5)):null;
+    const axC=D.g('assessments').filter(a=>a.patientId===p.id).length;
+    const apC=D.g('appointments').filter(a=>a.patientId===p.id).length;
+    return`<div class="p-row" onclick="viewPat('${p.id}')">
+      <div class="p-av">${ini}</div>
+      <div style="flex:1;"><div class="p-nm">${p.firstName} ${p.lastName}</div><div class="p-mt">${p.condition||'No condition'}${age?' · Age '+age:''}${p.sport?' · '+p.sport:''}</div></div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span class="badge badge-blue">${axC} assessment${axC!==1?'s':''}</span>
+        <span class="badge badge-gray">${apC} appt${apC!==1?'s':''}</span>
+        ${p.phone?`<span class="badge badge-gray">📞</span>`:''}
+      </div>
+    </div>`;
+  }).join('')+'</div>';
+}
+function viewPat(id){
+  const p=D.g('patients').find(x=>x.id===id);if(!p)return;vpId=id;
+  const age=p.dob?Math.floor((Date.now()-new Date(p.dob))/(365.25*864e5)):null;
+  document.getElementById('vp-nm').textContent=`${p.firstName} ${p.lastName}`;
+  document.getElementById('vp-sb').textContent=(p.condition||'Patient record')+' · Added '+fmt(p.createdAt);
+  const ax=D.g('assessments').filter(a=>a.patientId===id);
+  const ap=D.g('appointments').filter(a=>a.patientId===id);
+  const tr=D.g('sessions').filter(s=>s.patientId===id);
+  const row=(l,v)=>v?`<div style="margin-bottom:7px;"><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);">${l}</div><div style="font-size:13px;color:var(--text2);margin-top:2px;line-height:1.5;">${v}</div></div>`:'';
+  document.getElementById('vp-cnt').innerHTML=`
+    <div class="g2 mb3">
+      <div style="background:var(--canvas);border-radius:var(--r2);padding:14px;border:1px solid var(--border);">
+        <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:10px;">Personal</div>
+        ${row('DOB',fmt(p.dob)+(age?' (Age '+age+')':''))}${row('Gender',p.gender)}${row('Phone',p.phone)}${row('Email',p.email)}${row('Address',p.address)}${row('Sport / Activity',p.sport)}${row('GP',p.gp)}
+      </div>
+      <div style="background:var(--canvas);border-radius:var(--r2);padding:14px;border:1px solid var(--border);">
+        <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:10px;">Clinical</div>
+        ${row('Primary Condition',p.condition)}${row('History / Comorbidities',p.history)}${row('Medicare/ID',p.idNo)}
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:16px;">
+      ${[['📋',ax.length,'Assessments','blue'],['📅',ap.length,'Appointments','green'],['📹',tr.length,'Tele-Rehab','amber']].map(([ic,n,l,c])=>`<div style="flex:1;background:var(--${c}-light);border:1px solid var(--${c}-mid);border-radius:var(--r2);padding:12px;text-align:center;"><div style="font-size:24px;font-weight:800;color:var(--${c});">${n}</div><div style="font-size:11px;font-weight:600;color:var(--${c});margin-top:2px;">${l}</div></div>`).join('')}
+    </div>
+    ${ax.length?`<div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:8px;">Recent Assessments</div>${ax.slice(-3).reverse().map(a=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--canvas);border-radius:var(--r);margin-bottom:5px;border:1px solid var(--border);cursor:pointer;" onclick="viewAx('${a.id}');closeM('view-pat-modal');"><div style="font-size:14px;">📋</div><div><div style="font-size:13px;font-weight:600;color:var(--text);">${a.type||'Assessment'} · Pain ${a.pain||'—'}/10</div><div style="font-size:11.5px;color:var(--text3);">${fmt(a.date)}</div></div></div>`).join('')}`:''}`;
+  openM('view-pat-modal');
+}
+function delVPat(){if(!vpId||!confirm('Delete this patient and all records?'))return;['patients','assessments','appointments','sessions'].forEach(k=>D.s(k,D.g(k).filter(x=>x.patientId!==vpId&&x.id!==vpId)));closeM('view-pat-modal');renderPats();updBdg();renderDash();toast('Patient deleted');}
+
+// ─── ASSESSMENT ───
+function selP(v){curPain=v.toString();document.getElementById('ax-pain').value=curPain;document.querySelectorAll('.pb').forEach((b,i)=>{b.classList.remove('sel');if(i===v)b.classList.add('sel');});}
+function clearAx(){if(!confirm('Clear this assessment form?'))return;['ax-dt','ax-ref','ax-cc','ax-onset','ax-moi','ax-pq','ax-24h','ax-agg','ax-ease','ax-pmhx','ax-meds','ax-soc','ax-pgoals','ax-post','ax-gait','ax-sw','ax-roma','ax-romp','ax-mmt','ax-neuro','ax-spec','ax-palp','ax-func','ax-imp','ax-stg','ax-ltg','ax-plan','ax-freq','ax-rev','ax-notes'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.querySelectorAll('.pb').forEach(b=>b.classList.remove('sel'));curPain='';document.getElementById('ax-pain').value='';}
+function saveAx(){
+  const date=document.getElementById('ax-dt').value;if(!date)return toast('Assessment date required','e');
+  const a={id:uid(),patientId:document.getElementById('ax-pat').value||null,date,type:document.getElementById('ax-type').value,referred:document.getElementById('ax-ref').value,complaint:document.getElementById('ax-cc').value,onset:document.getElementById('ax-onset').value,moi:document.getElementById('ax-moi').value,pain:curPain,painQ:document.getElementById('ax-pq').value,behaviour:document.getElementById('ax-24h').value,agg:document.getElementById('ax-agg').value,ease:document.getElementById('ax-ease').value,pmhx:document.getElementById('ax-pmhx').value,meds:document.getElementById('ax-meds').value,social:document.getElementById('ax-soc').value,patGoals:document.getElementById('ax-pgoals').value,posture:document.getElementById('ax-post').value,gait:document.getElementById('ax-gait').value,swelling:document.getElementById('ax-sw').value,romaActive:document.getElementById('ax-roma').value,romPassive:document.getElementById('ax-romp').value,mmt:document.getElementById('ax-mmt').value,neuro:document.getElementById('ax-neuro').value,special:document.getElementById('ax-spec').value,palpation:document.getElementById('ax-palp').value,functional:document.getElementById('ax-func').value,impression:document.getElementById('ax-imp').value,stg:document.getElementById('ax-stg').value,ltg:document.getElementById('ax-ltg').value,planTx:document.getElementById('ax-plan').value,freq:document.getElementById('ax-freq').value,prognosis:document.getElementById('ax-prog').value,reviewDate:document.getElementById('ax-rev').value,notes:document.getElementById('ax-notes').value,createdAt:new Date().toISOString()};
+  const axs=D.g('assessments');axs.push(a);D.s('assessments',axs);
+  renderSavedAx();updBdg();renderDash();toast('Assessment saved','s');
+}
+function renderSavedAx(){
+  const axs=D.g('assessments');const el=document.getElementById('saved-ax');
+  if(!axs.length){el.innerHTML='';return;}
+  const pts=D.g('patients');
+  el.innerHTML=`<div class="card mt3"><div class="card-hd"><div class="card-title">Saved Assessments (${axs.length})</div></div><div style="overflow-x:auto;"><table class="tbl"><thead><tr><th>Date</th><th>Patient</th><th>Type</th><th>Pain</th><th>Impression</th><th></th></tr></thead><tbody>${[...axs].sort((a,b)=>new Date(b.date)-new Date(a.date)).map(a=>{const p=pts.find(x=>x.id===a.patientId);const pn=p?`${p.firstName} ${p.lastName}`:'Unassigned';const pc=+a.pain>=7?'badge-red':+a.pain>=4?'badge-amber':'badge-green';return`<tr><td>${fmt(a.date)}</td><td>${pn}</td><td><span class="badge badge-blue">${a.type||'—'}</span></td><td><span class="badge ${pc}">${a.pain||'—'}/10</span></td><td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text3);">${a.impression||'—'}</td><td><div style="display:flex;gap:5px;"><button class="btn btn-outline btn-xs" onclick="viewAx('${a.id}')">View</button><button class="btn btn-red btn-xs" onclick="delAx('${a.id}')">Del</button></div></td></tr>`;}).join('')}</tbody></table></div></div>`;
+}
+function viewAx(id){
+  const a=D.g('assessments').find(x=>x.id===id);if(!a)return;vaxId=id;
+  const pts=D.g('patients');const p=pts.find(x=>x.id===a.patientId);const pn=p?`${p.firstName} ${p.lastName}`:'Unassigned';
+  const row=(l,v)=>v?`<div style="margin-bottom:9px;"><div style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);">${l}</div><div style="font-size:13px;color:var(--text2);margin-top:2px;line-height:1.6;">${v}</div></div>`:'';
+  const pc=+a.pain>=7?'badge-red':+a.pain>=4?'badge-amber':'badge-green';
+  document.getElementById('vax-cnt').innerHTML=`
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;"><span class="badge badge-blue">${pn}</span><span class="badge badge-gray">${fmt(a.date)}</span><span class="badge badge-blue">${a.type||'Assessment'}</span><span class="badge ${pc}">Pain: ${a.pain||'—'}/10</span></div>
+    <div class="form-block mb2"><div class="form-block-title">🗣 Subjective</div>${row('Chief Complaint',a.complaint)}${row('Onset',a.onset)}${row('Mechanism',a.moi)}${row('Pain Quality',a.painQ)}${row('24-Hour Behaviour',a.behaviour)}${row('Agg Factors',a.agg)}${row('Easing Factors',a.ease)}${row('PMHx',a.pmhx)}${row('Medications',a.meds)}${row('Social / Sport',a.social)}${row('Patient Goals',a.patGoals)}</div>
+    <div style="background:var(--canvas);border:1px solid var(--border);border-radius:var(--r2);padding:14px 16px;margin-bottom:12px;"><div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:10px;">🔎 Objective</div>${row('Posture',a.posture)}${row('Gait',a.gait)}${row('Swelling',a.swelling)}${row('ROM Active',a.romaActive)}${row('ROM Passive',a.romPassive)}${row('MMT',a.mmt)}${row('Neurological',a.neuro)}${row('Special Tests',a.special)}${row('Palpation',a.palpation)}${row('Functional',a.functional)}</div>
+    <div style="background:var(--canvas);border:1px solid var(--border);border-radius:var(--r2);padding:14px 16px;"><div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:10px;">📝 Analysis &amp; Plan</div>${row('Clinical Impression',a.impression)}${row('Short-Term Goals',a.stg)}${row('Long-Term Goals',a.ltg)}${row('Treatment Plan',a.planTx)}${row('Frequency',a.freq)}${row('Prognosis',a.prognosis)}${row('Review Date',fmt(a.reviewDate))}${row('Clinician Notes',a.notes)}</div>`;
+  openM('view-ax-modal');
+}
+function delVAx(){if(!vaxId||!confirm('Delete this assessment?'))return;delAx(vaxId);closeM('view-ax-modal');}
+function delAx(id){D.s('assessments',D.g('assessments').filter(a=>a.id!==id));renderSavedAx();updBdg();toast('Assessment deleted');}
+
+// ─── EXERCISE LIBRARY ───
+const CATCOL={Strength:'badge-blue',Mobility:'badge-teal',Stability:'badge-purple',Stretching:'badge-green',Functional:'badge-amber',Neuromuscular:'badge-red',Cardiovascular:'badge-gray'};
+const BUILTINS=[
+  {id:'b1',name:'Quad Sets',category:'Strength',region:'Knee',dosage:'3×15',freq:'Daily',desc:'Lie flat, tighten quad by pressing knee down. Hold 5 sec, relax. Essential for early post-op quad activation and pain inhibition.'},
+  {id:'b2',name:'Straight Leg Raise',category:'Strength',region:'Knee',dosage:'3×10',freq:'Daily',desc:'Lying flat, bend one knee. Tighten quad of straight leg and raise to ~45°. Hold 2 sec. Strengthens quad without knee joint stress.'},
+  {id:'b3',name:'Heel Slides',category:'Mobility',region:'Knee',dosage:'2×10',freq:'Twice daily',desc:'Lying flat, slowly slide heel towards buttocks increasing knee flexion. Maintain within comfortable pain-free range throughout.'},
+  {id:'b4',name:'Terminal Knee Extension',category:'Strength',region:'Knee',dosage:'3×15',freq:'3× per week',desc:'Loop band behind knee, stand with slight bend. Push knee straight against band resistance. Control return. Activates VMO.'},
+  {id:'b5',name:'Pelvic Tilts',category:'Stability',region:'Lower Back',dosage:'3×15',freq:'Daily',desc:'Lying, knees bent. Flatten lower back into floor by tightening abdominals. Hold 5 sec. Activates deep core and reduces lumbar lordosis.'},
+  {id:'b6',name:'Glute Bridges',category:'Strength',region:'Lower Back',dosage:'3×15',freq:'Daily',desc:'Lying on back, knees bent. Squeeze glutes and lift hips until body is straight. Hold 2 sec at top. Essential posterior chain exercise.'},
+  {id:'b7',name:'Bird Dog',category:'Stability',region:'Lower Back',dosage:'3×10 each',freq:'Daily',desc:'On all fours, simultaneously extend opposite arm and leg. Spine stays neutral. Hold 3 sec. Do not allow pelvis to rotate.'},
+  {id:'b8',name:'McKenzie Press-Up',category:'Mobility',region:'Lower Back',dosage:'10 reps',freq:'Hourly',desc:'Lying prone, hands under shoulders, press upper body up keeping hips on floor. Extend as far as comfortable. For extension-biased LBP.'},
+  {id:'b9',name:'Pendulum Exercise',category:'Mobility',region:'Shoulder',dosage:'3×30 sec each',freq:'Daily',desc:'Lean forward, let arm hang loose. Swing in small circles clockwise and anticlockwise. Gravity provides gentle glenohumeral traction.'},
+  {id:'b10',name:'Shoulder IR/ER with Band',category:'Strength',region:'Shoulder',dosage:'3×15',freq:'3× per week',desc:'Elbow at 90°, fix upper arm to side. Rotate arm inward and outward against band resistance. Keep elbow tucked to side throughout.'},
+  {id:'b11',name:'Scapular Retraction',category:'Stability',region:'Shoulder',dosage:'3×15',freq:'Daily',desc:'Sitting upright, squeeze shoulder blades together and down. Hold 5 sec. Activates lower trapezius and mid traps. Corrects posture.'},
+  {id:'b12',name:'Wall Slides',category:'Mobility',region:'Shoulder',dosage:'3×10',freq:'Daily',desc:'Stand with back to wall. Arms at 90° cactus position. Slide arms overhead keeping contact throughout. Improves overhead mobility.'},
+  {id:'b13',name:'Clamshells',category:'Strength',region:'Hip',dosage:'3×15',freq:'Daily',desc:'Lying on side, hips and knees at 45°. Keep feet together and rotate top knee upward. Activates gluteus medius. Progress with band.'},
+  {id:'b14',name:'Hip Abduction SLR',category:'Strength',region:'Hip',dosage:'3×10',freq:'Daily',desc:'Lying on side. Raise top leg to 40°, hold 2 sec, lower slowly. Keep toes pointing forward. Strengthens hip abductors and stabilisers.'},
+  {id:'b15',name:'Ankle Pumps',category:'Mobility',region:'Ankle',dosage:'30 reps',freq:'Hourly',desc:'Seated or lying. Pump foot up and down (dorsiflexion/plantarflexion). Improves circulation and ankle ROM. Ideal post-surgery or immobilisation.'},
+  {id:'b16',name:'Calf Raises',category:'Strength',region:'Ankle',dosage:'3×15',freq:'Daily',desc:'Standing, rise onto toes then slowly lower. Progress to single leg. Strengthens gastrocnemius and soleus. Essential for ankle stability.'},
+  {id:'b17',name:'Chin Tucks',category:'Stability',region:'Neck',dosage:'3×10',freq:'Daily',desc:'Sitting upright, draw chin backward without neck flexion. Hold 5 sec. Creates a "double chin." Corrects forward head posture. Activates deep neck flexors.'},
+  {id:'b18',name:'Upper Trap Stretch',category:'Stretching',region:'Neck',dosage:'3×30 sec each',freq:'Daily',desc:'Tilt ear toward shoulder. Apply gentle overpressure with hand. Breathe and relax into stretch. Relieves upper trapezius tension.'},
+  {id:'b19',name:'Abdominal Drawing-In',category:'Stability',region:'Core',dosage:'3×10 × 10 sec',freq:'Daily',desc:'Gently draw navel toward spine without breath holding. Activates transversus abdominis. Foundation of core stability training.'},
+  {id:'b20',name:'Dead Bug',category:'Stability',region:'Core',dosage:'3×8 each',freq:'3× per week',desc:'Lying on back, arms up, hips/knees at 90°. Simultaneously lower opposite arm and leg while maintaining flat lower back.'},
+  {id:'b21',name:'Single Leg Balance',category:'Neuromuscular',region:'Ankle',dosage:'3×30 sec each',freq:'Daily',desc:'Stand on one leg. Maintain balance. Progress: eyes closed, wobble board. Essential proprioception retraining post ankle sprain.'},
+  {id:'b22',name:'Hip Flexor Stretch',category:'Stretching',region:'Hip',dosage:'3×30 sec each',freq:'Daily',desc:'Kneeling lunge. Gently push hips forward stretching front hip. Keep upright posture. Counteracts prolonged sitting hip flexor tightness.'}
+];
+function renderBI(){
+  const q=(document.getElementById('ex-q')||{value:''}).value.toLowerCase();
+  const rg=(document.getElementById('ex-rg')||{value:''}).value;
+  const tp=(document.getElementById('ex-tp')||{value:''}).value;
+  const filtered=BUILTINS.filter(e=>`${e.name} ${e.desc} ${e.region} ${e.category}`.toLowerCase().includes(q)&&(!rg||e.region===rg)&&(!tp||e.category===tp));
+  const el=document.getElementById('ex-builtin');
+  if(!filtered.length){el.innerHTML='<div class="empty" style="grid-column:1/-1;"><div class="empty-title">No exercises found</div><div class="empty-sub">Try a different search or filter</div></div>';return;}
+  el.innerHTML=filtered.map(e=>`<div class="ex-card"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;"><div><div class="ex-nm">${e.name}</div><div style="display:flex;gap:5px;margin-top:4px;"><span class="badge ${CATCOL[e.category]||'badge-gray'}">${e.category}</span><span class="badge badge-gray">${e.region}</span></div></div></div><div class="ex-specs mt2"><span class="ex-spec">📊 ${e.dosage}</span><span class="ex-spec">🔁 ${e.freq}</span></div><div class="ex-desc">${e.desc}</div></div>`).join('');
+}
+function renderCX(){
+  const exs=D.g('custom_ex');const el=document.getElementById('ex-custom');
+  if(!exs.length){el.innerHTML='<div class="empty" style="grid-column:1/-1;"><svg width="64" height="52" viewBox="0 0 64 52" fill="none"><rect x="4" y="4" width="56" height="44" rx="8" fill="#E8F1FF"/><line x1="32" y1="16" x2="32" y2="36" stroke="#0061FF" stroke-width="3" stroke-linecap="round"/><line x1="22" y1="26" x2="42" y2="26" stroke="#0061FF" stroke-width="3" stroke-linecap="round"/></svg><div class="empty-title">No custom exercises</div><div class="empty-sub">Click "+ Custom" to add your own</div></div>';return;}
+  el.innerHTML=exs.map(e=>`<div class="ex-card"><div style="display:flex;align-items:flex-start;justify-content:space-between;"><div><div class="ex-nm">${e.name}</div><div style="display:flex;gap:5px;margin-top:4px;"><span class="badge ${CATCOL[e.category]||'badge-gray'}">${e.category}</span><span class="badge badge-gray">${e.region}</span></div></div><button class="btn btn-red btn-xs" onclick="delCX('${e.id}')">✕</button></div><div class="ex-specs mt2"><span class="ex-spec">📊 ${e.dosage}</span><span class="ex-spec">🔁 ${e.freq}</span></div><div class="ex-desc">${e.instructions||'—'}</div>${e.progression?`<div style="font-size:11.5px;color:var(--green);margin-top:6px;">📈 ${e.progression}</div>`:''}</div>`).join('');
+}
+function renderPlans(){
+  const plans=D.g('ex_plans');const pts=D.g('patients');const el=document.getElementById('ex-plans');
+  if(!plans.length){el.innerHTML='<div class="empty"><svg width="64" height="52" viewBox="0 0 64 52" fill="none"><rect x="8" y="4" width="48" height="44" rx="6" fill="#E8F1FF"/><rect x="8" y="4" width="48" height="12" rx="6" fill="#C2D8FF"/><circle cx="48" cy="40" r="12" fill="#0061FF"/><path d="M44 40l3 3 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="empty-title">No AI plans yet</div><div class="empty-sub">Click "✨ AI Plan" to generate</div></div>';return;}
+  el.innerHTML=plans.map(pl=>{
+    const pat=pts.find(p=>p.id===pl.patientId);const pn=pat?`${pat.firstName} ${pat.lastName}`:'Unassigned';
+    return`<div class="card mb3">
+      <div class="card-hd"><div><div class="card-title">${pl.planName}</div><div class="card-sub">👤 ${pn} · ${pl.condition||''} · ${fmt(pl.createdAt)} · ${pl.exercises?.length||0} exercises</div></div><div style="display:flex;gap:6px;"><span class="badge badge-blue">✨ AI</span><button class="btn btn-outline btn-sm" onclick="window.print()">🖨</button><button class="btn btn-red btn-sm" onclick="delPlan('${pl.id}')">Del</button></div></div>
+      <div class="card-body">
+        ${pl.overview?`<div class="alert alert-blue mb2"><span class="alert-lbl">Overview</span>${pl.overview}</div>`:''}
+        ${pl.precautions?`<div class="alert alert-amber mb2"><span class="alert-lbl">⚠ Precautions</span>${pl.precautions}</div>`:''}
+        <div class="ex-grid">${(pl.exercises||[]).map((ex,i)=>`<div class="ex-card" style="border-left:3px solid var(--blue);">
+          <div style="font-size:11px;font-weight:700;color:var(--blue);margin-bottom:3px;">${String(i+1).padStart(2,'0')} · ${ex.category||''}</div>
+          <div class="ex-nm">${ex.name}</div>
+          <div class="ex-specs mt2"><span class="ex-spec">${ex.sets||''}×${ex.reps||''}</span><span class="ex-spec">${ex.frequency||''}</span></div>
+          <div class="ex-desc">${ex.instruction||''}</div>
+          ${ex.progression?`<div style="font-size:11.5px;color:var(--green);margin-top:5px;">📈 ${ex.progression}</div>`:''}
+        </div>`).join('')}</div>
+        ${pl.homeAdvice?`<div class="alert alert-green mt2"><span class="alert-lbl">🏠 Home Advice</span>${pl.homeAdvice}</div>`:''}
+        ${pl.redFlags?`<div class="alert alert-red mt2"><span class="alert-lbl">🚨 Red Flags</span>${pl.redFlags}</div>`:''}
+        ${pl.clinician?`<div style="font-size:11.5px;color:var(--text3);margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">Prescribed by Dr. Kuberan PT · Prime Motion Rehab · ${fmt(pl.createdAt)}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function swExTab(t){curExTab=t;document.getElementById('ex-builtin').style.display=t==='builtin'?'grid':'none';document.getElementById('ex-custom').style.display=t==='custom'?'grid':'none';document.getElementById('ex-plans').style.display=t==='plans'?'block':'none';document.querySelectorAll('#ex-tabs .tab').forEach((tb,i)=>{tb.classList.toggle('on',['builtin','custom','plans'][i]===t);});}
+function filterEx(){if(curExTab==='builtin')renderBI();else if(curExTab==='custom')renderCX();}
+function saveEx(){
+  const nm=document.getElementById('ex-nm').value.trim();if(!nm)return toast('Exercise name required','e');
+  const e={id:uid(),name:nm,category:document.getElementById('ex-cat').value,region:document.getElementById('ex-rg2').value,dosage:document.getElementById('ex-dos').value,freq:document.getElementById('ex-frq').value,instructions:document.getElementById('ex-ins').value,video:document.getElementById('ex-vid').value,progression:document.getElementById('ex-prg').value,createdAt:new Date().toISOString()};
+  const exs=D.g('custom_ex');exs.push(e);D.s('custom_ex',exs);
+  closeM('add-ex-modal');['ex-nm','ex-dos','ex-frq','ex-ins','ex-vid','ex-prg'].forEach(i=>{const el=document.getElementById(i);if(el)el.value='';});
+  renderCX();updBdg();toast('Exercise saved','s');
+}
+function delCX(id){if(!confirm('Delete?'))return;D.s('custom_ex',D.g('custom_ex').filter(e=>e.id!==id));renderCX();updBdg();}
+function delPlan(id){if(!confirm('Delete plan?'))return;D.s('ex_plans',D.g('ex_plans').filter(p=>p.id!==id));renderPlans();}
+
+// ─── AI PLAN ───
+async function genAI(){
+  const st=D.gv('st')||{};if(!st.api){openM('settings-modal');return toast('Add API key in Settings first','e');}
+  const cond=document.getElementById('ai-cond').value.trim();if(!cond)return toast('Enter a condition / diagnosis','e');
+  const ph=document.getElementById('ai-ph').value,fr=document.getElementById('ai-fr').value,cnt=document.getElementById('ai-cnt').value;
+  const goals=Array.from(document.querySelectorAll('#ai-goal-tags .tag.on')).map(t=>t.dataset.v);
+  const equip=Array.from(document.querySelectorAll('#ai-eq-tags .tag.on')).map(t=>t.dataset.v);
+  const nt=document.getElementById('ai-nt').value;
+  let nm=document.getElementById('ai-nm').value.trim()||`${cond} — ${ph}`;
+  const patId=document.getElementById('ai-pt').value;
+  const pat=patId?D.g('patients').find(p=>p.id===patId):null;
+  const btn=document.getElementById('ai-gen-btn');btn.disabled=true;btn.textContent='Generating…';
+  document.getElementById('ai-out').innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:200px;flex-direction:column;gap:14px;"><div style="width:36px;height:36px;border:3px solid var(--blue-mid);border-top-color:var(--blue);border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="font-size:13px;color:var(--text3);">Dr. Kuberan's AI is generating your plan…</div></div><style>@keyframes spin{to{transform:rotate(360deg);}}</style>`;
+  const prompt=`You are Dr. Kuberan's AI assistant — a senior physiotherapist specialising in sports physiotherapy. Create an evidence-based exercise rehabilitation programme.
+Patient: ${pat?pat.firstName+' '+pat.lastName:'Generic'}
+Diagnosis: ${cond}
+Phase: ${ph}
+Frequency: ${fr}
+Goals: ${goals.join(', ')||'General rehabilitation'}
+Equipment: ${equip.join(', ')||'Bodyweight'}
+Notes: ${nt||'None'}
+Generate exactly ${cnt} exercises.
+Respond ONLY in JSON, no markdown:
+{"planName":"${nm}","overview":"2-3 sentence clinical rationale","precautions":"Key precautions and load management","exercises":[{"name":"Name","category":"Strength|Mobility|Stability|Stretching|Functional|Neuromuscular","sets":"3","reps":"10-15","frequency":"3× per week","instruction":"Clear 2-sentence patient instruction. How to perform correctly.","progression":"How to progress","regression":"Easier option"}],"homeAdvice":"3 sentences home management advice","redFlags":"When to stop and contact Dr. Kuberan"}`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':st.api,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:3000,messages:[{role:'user',content:prompt}]})});
+    const data=await res.json();if(!res.ok)throw new Error(data.error?.message||'API error');
+    const txt=data.content.map(c=>c.text||'').join('');
+    const parsed=JSON.parse(txt.replace(/```json|```/g,'').trim());
+    const plan={id:uid(),patientId:patId||null,planName:parsed.planName||nm,condition:cond,phase:ph,freq:fr,exercises:parsed.exercises,overview:parsed.overview,precautions:parsed.precautions,homeAdvice:parsed.homeAdvice,redFlags:parsed.redFlags,clinician:'Dr. Kuberan PT',createdAt:new Date().toISOString()};
+    const plans=D.g('ex_plans');plans.push(plan);D.s('ex_plans',plans);
+    document.getElementById('ai-out').innerHTML=`<div class="alert alert-green mb2">✅ <strong>Plan generated and saved!</strong> ${parsed.exercises.length} exercises created for Dr. Kuberan.</div><div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;">${parsed.planName}</div><div style="font-size:12.5px;color:var(--text3);line-height:1.7;margin-bottom:12px;">${parsed.overview||''}</div>${(parsed.exercises||[]).map((e,i)=>`<div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;margin-bottom:7px;border-left:3px solid var(--blue);"><div style="font-weight:700;font-size:13px;color:var(--text);">${i+1}. ${e.name}</div><div style="font-size:11.5px;color:var(--text3);margin:3px 0;">${e.sets} sets × ${e.reps} · ${e.frequency}</div><div style="font-size:12px;color:var(--text2);line-height:1.6;">${e.instruction}</div></div>`).join('')}<button class="btn btn-outline btn-full mt2" onclick="goTo('exercises');swExTab('plans');closeM('ai-ex-modal');">View in Exercise Plans →</button>`;
+    updBdg();toast('AI plan generated!','s');
+  }catch(err){document.getElementById('ai-out').innerHTML=`<div class="alert alert-red">❌ Error: ${err.message}</div>`;toast('Generation failed','e');}
+  finally{btn.disabled=false;btn.textContent='✨ Generate AI Plan';}
+}
+
+// ─── TELE-REHAB ───
+const PLATI={Zoom:'🔵','Microsoft Teams':'🟣','Google Meet':'🟢','Doxy.me':'🩺','Telehealth.us':'💊',FaceTime:'🍎','WhatsApp Video':'💬',Other:'📹'};
+function saveSess(){
+  const pt=document.getElementById('tr-pt').value,lk=document.getElementById('tr-lk').value.trim();
+  if(!pt||!lk)return toast('Patient and meeting link required','e');
+  const s={id:uid(),patientId:pt,platform:document.getElementById('tr-pl').value,link:lk,datetime:document.getElementById('tr-dt').value,duration:document.getElementById('tr-dur').value,status:document.getElementById('tr-st').value,notes:document.getElementById('tr-nt').value,createdAt:new Date().toISOString()};
+  const sessions=D.g('sessions');sessions.push(s);D.s('sessions',sessions);
+  closeM('add-sess-modal');['tr-lk','tr-nt'].forEach(i=>{const e=document.getElementById(i);if(e)e.value='';});document.getElementById('tr-dt').value='';
+  renderSess();updBdg();toast('Session scheduled','s');
+}
+function renderSess(f='active'){
+  const sessions=D.g('sessions');const pts=D.g('patients');
+  let filtered=sessions;
+  if(f==='active')filtered=sessions.filter(s=>s.status!=='Completed'&&s.status!=='Cancelled');
+  else if(f==='completed')filtered=sessions.filter(s=>s.status==='Completed');
+  const el=document.getElementById('sess-cnt');
+  if(!filtered.length){el.innerHTML=`<div class="empty"><svg width="80" height="64" viewBox="0 0 80 64" fill="none"><rect x="4" y="10" width="72" height="50" rx="10" fill="#E8F1FF"/><circle cx="40" cy="35" r="16" fill="#C2D8FF"/><path d="M34 35l4 4 8-8" stroke="#0061FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="empty-title">No sessions found</div><div class="empty-sub">Schedule a tele-rehab session</div></div>`;return;}
+  el.innerHTML=filtered.map(s=>{
+    const pat=pts.find(p=>p.id===s.patientId);const pn=pat?`${pat.firstName} ${pat.lastName}`:'Unknown';
+    const sc={Scheduled:'badge-blue',Completed:'badge-green',Cancelled:'badge-red'}[s.status]||'badge-gray';
+    return`<div class="sess-card">
+      <div style="width:44px;height:44px;border-radius:10px;background:var(--blue-pale);border:1px solid var(--blue-mid);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">${PLATI[s.platform]||'📹'}</div>
+      <div style="flex:1;"><div style="font-weight:700;font-size:14px;color:var(--text);">${pn}</div><div style="font-size:12px;color:var(--text3);margin-top:2px;">${s.platform} · ${s.duration} min · ${s.datetime?fmtDT(s.datetime):'No date set'}</div>${s.notes?`<div style="font-size:12px;color:var(--text2);margin-top:3px;">${s.notes}</div>`:''}</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="badge ${sc}">${s.status}</span>
+        <a href="${s.link}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;padding:7px 14px;background:var(--green);color:white;border-radius:var(--r-pill);font-size:12px;font-weight:700;text-decoration:none;transition:all 0.14s;" onmouseover="this.style.background='#00a070'" onmouseout="this.style.background='var(--green)'">▶ Join</a>
+        <button class="btn btn-red btn-xs" onclick="delSess('${s.id}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function swTRTab(t){curTRTab=t;document.querySelectorAll('#tr-tabs .tab').forEach((tb,i)=>{tb.classList.toggle('on',['active','completed','all'][i]===t);});renderSess(t);}
+function delSess(id){if(!confirm('Remove session?'))return;D.s('sessions',D.g('sessions').filter(s=>s.id!==id));renderSess(curTRTab);updBdg();}
+
+// ─── APPOINTMENTS ───
+function saveAppt(){
+  const pt=document.getElementById('ap-pt').value,dt=document.getElementById('ap-dt').value,tm=document.getElementById('ap-tm').value;
+  if(!pt||!dt||!tm)return toast('Patient, date and time required','e');
+  const a={id:uid(),patientId:pt,date:dt,time:tm,duration:document.getElementById('ap-dur').value,type:document.getElementById('ap-ty').value,status:document.getElementById('ap-st').value,notes:document.getElementById('ap-nt').value,createdAt:new Date().toISOString()};
+  const appts=D.g('appointments');appts.push(a);D.s('appointments',appts);
+  closeM('add-appt-modal');['ap-dt','ap-tm','ap-nt'].forEach(i=>{const e=document.getElementById(i);if(e)e.value='';});
+  renderAppts();renderDash();updBdg();toast('Appointment booked','s');
+}
+function renderAppts(f='all'){
+  const appts=D.g('appointments');const pts=D.g('patients');
+  let filtered=f==='all'?appts:appts.filter(a=>a.status===f);
+  const sorted=[...filtered].sort((a,b)=>new Date(`${a.date} ${a.time}`)-new Date(`${b.date} ${b.time}`));
+  const el=document.getElementById('appt-cnt');
+  if(!sorted.length){el.innerHTML=`<div class="empty"><svg width="80" height="64" viewBox="0 0 80 64" fill="none"><rect x="6" y="8" width="68" height="52" rx="8" fill="#E8F1FF"/><rect x="6" y="8" width="68" height="16" rx="8" fill="#C2D8FF"/><line x1="24" y1="2" x2="24" y2="18" stroke="#0061FF" stroke-width="3" stroke-linecap="round"/><line x1="56" y1="2" x2="56" y2="18" stroke="#0061FF" stroke-width="3" stroke-linecap="round"/><rect x="18" y="34" width="12" height="10" rx="2" fill="#0061FF"/><rect x="34" y="34" width="12" height="10" rx="2" fill="#0061FF" opacity="0.4"/></svg><div class="empty-title">No appointments</div><div class="empty-sub">Book your first appointment</div></div>`;return;}
+  const sc={Scheduled:'badge-blue',Confirmed:'badge-green',Completed:'badge-gray',Cancelled:'badge-red',DNA:'badge-amber'};
+  el.innerHTML=sorted.map(a=>{
+    const pat=pts.find(p=>p.id===a.patientId);const pn=pat?`${pat.firstName} ${pat.lastName}`:'Unknown';
+    const d=new Date(a.date);
+    return`<div class="appt-card"><div class="appt-blk"><div class="appt-hr">${a.time}</div><div class="appt-dt">${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div></div><div style="flex:1;"><div style="font-weight:700;font-size:14px;color:var(--text);">${pn}</div><div style="font-size:12px;color:var(--text3);margin-top:2px;">${a.type} · ${a.duration} min${a.notes?' · '+a.notes.slice(0,40):''}</div></div><div style="display:flex;align-items:center;gap:7px;"><span class="badge ${sc[a.status]||'badge-gray'}">${a.status}</span><button class="btn btn-red btn-xs" onclick="delAppt('${a.id}')">✕</button></div></div>`;
+  }).join('');
+}
+function swApptTab(f){document.querySelectorAll('#appt-tabs .tab').forEach((tb,i)=>{tb.classList.toggle('on',['all','Scheduled','Confirmed','Completed'][i]===f);});renderAppts(f);}
+function delAppt(id){if(!confirm('Delete appointment?'))return;D.s('appointments',D.g('appointments').filter(a=>a.id!==id));renderAppts();renderDash();updBdg();}
+
+// ─── GUIDELINES ───
+const GLS=[
+  {id:'g1',icon:'🦴',title:'Acute Low Back Pain',region:'Lower Back',level:'Grade A',src:'NICE CG59 / Cochrane',col:'badge-blue',sum:'Exercise and staying active is the cornerstone. Bed rest is not recommended.',points:['Encourage activity — avoid bed rest','CBT approach for psychosocial factors (yellow flags)','Manual therapy as adjunct to exercise','NSAIDs short-term for pain relief','Imaging only if red flags present','90% recover within 6 weeks'],ex:['Pelvic tilts','Glute bridges','Bird dog','McKenzie press-up','Cat-cow'],rf:['Saddle anaesthesia','Bowel/bladder dysfunction','Night pain / systemically unwell','History of malignancy']},
+  {id:'g2',icon:'🦵',title:'Knee Osteoarthritis',region:'Knee',level:'Grade A',src:'OARSI 2019 / NICE',col:'badge-green',sum:'Exercise therapy is first-line with equivalent outcomes to surgery in many cases.',points:['Land-based exercise — strong evidence for pain and function','Aquatic exercise — good for high BMI','Weight management — 5-10% loss reduces symptoms significantly','Patient education and self-management','TKR only after failure of conservative management'],ex:['Quad sets','SLR','Terminal knee extension','Step-ups','Bike ergometer'],rf:['Sudden severe pain/swelling','Locking or giving way','Fracture suspected']},
+  {id:'g3',icon:'💪',title:'Shoulder Impingement',region:'Shoulder',level:'Grade B',src:'Cochrane 2016 / JOSPT CPG',col:'badge-purple',sum:'Progressive rotator cuff and scapular stabiliser exercise is the primary intervention.',points:['Rotator cuff strengthening — external rotators and supraspinatus','Scapular stabilisation — lower/mid trapezius, serratus anterior','Posture correction and thoracic mobility','Avoid overhead loading in early stages','Surgery rarely required — physio equivalent at 12 months'],ex:['Shoulder IR/ER band','Scapular retraction','Wall slides','Full can','Prone Y/T/W'],rf:['Complete RC tear on imaging','Severe progressive weakness','Cervical radiculopathy not excluded']},
+  {id:'g4',icon:'🔗',title:'Cervical Radiculopathy',region:'Neck',level:'Grade B',src:'CSAG / IAOM',col:'badge-amber',sum:'Manual therapy combined with exercise provides superior outcomes to either alone.',points:['Cervical retraction (chin tucks) to reduce nerve tension','Manual therapy — mobilisation and manipulation (with screening)','Neural mobilisation — nerve sliders','Cervical traction as adjunct — moderate evidence','Most resolve within 8-12 weeks'],ex:['Chin tucks','Cervical retraction','Upper trap stretch','Nerve sliders'],rf:['Progressive neurological deficit','Bilateral limb symptoms','Myelopathy signs','Bowel/bladder involvement']},
+  {id:'g5',icon:'🦶',title:'Lateral Ankle Sprain',region:'Ankle',level:'Grade A',src:'KNGF / J Ortho Sports PT',col:'badge-green',sum:'Early protected mobilisation outperforms immobilisation. Proprioception retraining essential.',points:['POLICE protocol: Protect, Optimal Loading, Ice, Compression, Elevation','Early weight-bearing — superior to immobilisation','Proprioception/balance retraining to reduce re-injury','Ottawa Rules to exclude fracture','Taping/bracing for 6 months on return to sport'],ex:['Ankle pumps','Single leg balance','Calf raises','Resisted eversion'],rf:['Positive Ottawa Rules','Suspected syndesmosis injury','Peroneal tendon rupture']},
+  {id:'g6',icon:'🏃',title:'ACL Reconstruction Rehab',region:'Knee',level:'Grade A',src:'AAOS / Br J Sports Med',col:'badge-blue',sum:'Criteria-based return-to-sport protocol is essential. Minimum 9-12 months.',points:['Phase 1 (Wk 0-2): Swelling control, ROM, quad activation','Phase 2 (Wk 2-6): Progressive strengthening, CKC exercises','Phase 3 (Wk 6-12): Advanced strengthening, balance, plyometrics','Phase 4 (Wk 12-24): Sport-specific, return-to-run programme','Limb symmetry index >90% before return to sport','Psychological readiness must be assessed'],ex:['Quad sets','SLR','Leg press','Hamstring curls','Single-leg squat'],rf:['Effusion not resolving','Extension lag >10°','Giving way suggesting re-rupture']},
+  {id:'g7',icon:'🔵',title:'Patellofemoral Pain Syndrome',region:'Knee',level:'Grade B',src:'BJSM 2018 CPG',col:'badge-teal',sum:'Hip strengthening is as important as quadriceps — address the entire kinetic chain.',points:['Hip abductor/ER strengthening — reduces patellar maltracking','VMO activation focus during quad exercise','Foot orthoses — moderate evidence for immediate relief','Patellar taping (McConnell) — short-term adjunct','Avoid deep knee flexion >90° in early stages','Running gait retraining if relevant'],ex:['Clamshells','Hip abduction','Wall sits','VMO squats','Step-downs'],rf:['Joint line tenderness','Significant effusion','Night pain / systemic symptoms']},
+  {id:'g8',icon:'❄️',title:'Adhesive Capsulitis',region:'Shoulder',level:'Grade B',src:'Cochrane / NICE',col:'badge-purple',sum:'Natural history 1-3 years. Physiotherapy accelerates recovery across all 3 stages.',points:['Freezing phase: Pain management, gentle ROM, pendulums','Frozen phase: Progressive stretching and mobilisation','Thawing phase: Strengthening and functional restoration','Physio superior to steroid alone at 6+ months','High-grade mobilisation (Maitland IV) in late frozen stage'],ex:['Pendulum','Cross-body stretch','Sleeper stretch','IR/ER stretching'],rf:['Failure to progress at 3 months','Severe unresponsive night pain','Septic arthritis suspected']},
+  {id:'g9',icon:'🔄',title:'Rotator Cuff — Conservative',region:'Shoulder',level:'Grade B',src:'AJSM / AAOS',col:'badge-amber',sum:'Conservative management equivalent to surgery for partial/small tears at 1-2 years.',points:['Small-medium tears: 12-week progressive programme first','Focus on remaining cuff — subscapularis, teres minor','Scapular stabilisation — normalise GH kinematics','Corticosteroid injection adjunct for acute pain','Surgical referral for large/massive tears or 3-month failure'],ex:['Pendulum','IR/ER band','Scapular retraction','External rotation at 0°'],rf:['Progressive weakness — cannot raise arm','Massive tear lag signs','Acute rupture on trauma']}
+];
+function renderGL(q=''){
+  const filtered=GLS.filter(g=>`${g.title} ${g.region} ${g.sum}`.toLowerCase().includes(q.toLowerCase()));
+  const el=document.getElementById('gl-grid');
+  if(!filtered.length){el.innerHTML='<div class="empty" style="grid-column:1/-1;"><div class="empty-title">No guidelines found</div></div>';return;}
+  el.innerHTML=filtered.map(g=>`<div class="gl-card" onclick="openGL('${g.id}')">
+    <div class="gl-top">
+      <div class="gl-icon" style="background:var(--blue-pale);">${g.icon}</div>
+      <div style="flex:1;"><div style="font-size:14px;font-weight:700;color:var(--text);letter-spacing:-0.2px;">${g.title}</div><div style="display:flex;gap:5px;margin-top:4px;"><span class="badge ${g.col}">${g.region}</span><span class="badge badge-green">${g.level}</span></div></div>
+    </div>
+    <div class="gl-body">
+      <div class="gl-src">📚 ${g.src}</div>
+      <div style="font-size:12.5px;color:var(--text2);line-height:1.65;margin-bottom:9px;">${g.sum}</div>
+      ${g.points.slice(0,3).map(p=>`<div class="gl-point"><div class="gl-dot"></div>${p}</div>`).join('')}
+      <div style="font-size:11.5px;color:var(--blue);font-weight:600;margin-top:8px;">View full guideline →</div>
+    </div>
+  </div>`).join('');
+}
+function filterGL(q){renderGL(q);}
+function openGL(id){
+  const g=GLS.find(x=>x.id===id);if(!g)return;
+  document.getElementById('vgl-t').textContent=g.title;
+  document.getElementById('vgl-s').textContent=`${g.region} · ${g.level} Evidence · ${g.src}`;
+  document.getElementById('vgl-cnt').innerHTML=`
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;"><span class="badge ${g.col}">${g.region}</span><span class="badge badge-green">${g.level}</span><span class="badge badge-blue">📚 ${g.src}</span></div>
+    <div class="alert alert-blue mb2"><span class="alert-lbl">Clinical Summary</span>${g.sum}</div>
+    <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:9px;">Evidence-Based Recommendations</div>
+    ${g.points.map((p,i)=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 12px;background:var(--canvas);border-radius:var(--r);margin-bottom:6px;border-left:3px solid var(--blue);"><span style="font-size:11px;font-weight:700;color:var(--blue);min-width:18px;">${i+1}.</span><span style="font-size:13px;color:var(--text2);line-height:1.6;">${p}</span></div>`).join('')}
+    <div class="alert alert-green mt2"><span class="alert-lbl">✓ Recommended Exercises</span><div style="display:flex;flex-wrap:wrap;gap:5px;">${g.ex.map(e=>`<span class="badge badge-green">${e}</span>`).join('')}</div></div>
+    <div class="alert alert-red mt2"><span class="alert-lbl">🚨 Red Flags — Refer / Investigate</span>${g.rf.map(r=>`<div style="display:flex;gap:7px;align-items:flex-start;font-size:12.5px;color:var(--text2);margin-bottom:5px;"><span style="color:var(--red);">⚠</span>${r}</div>`).join('')}</div>`;
+  openM('view-gl-modal');
+}
+
+// ─── ARTICLES ───
+async function saveArt(){
+  const ti=document.getElementById('ar-ti').value.trim();if(!ti)return toast('Article title required','e');
+  const fileInput=document.getElementById('ar-file');let fd=null,fn=null;
+  if(fileInput.files&&fileInput.files[0]){const f=fileInput.files[0];fn=f.name;if(f.size>4*1024*1024)return toast('File too large — max 4MB','e');fd=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f);});}
+  const a={id:uid(),title:ti,author:document.getElementById('ar-au').value,year:document.getElementById('ar-yr').value,journal:document.getElementById('ar-jn').value,category:document.getElementById('ar-cat').value,topic:document.getElementById('ar-tp').value,doi:document.getElementById('ar-doi').value,abstract:document.getElementById('ar-abs').value,findings:document.getElementById('ar-kf').value,fileName:fn,fileData:fd,createdAt:new Date().toISOString()};
+  const arts=D.g('articles');arts.push(a);D.s('articles',arts);
+  closeM('upload-art-modal');['ar-ti','ar-au','ar-yr','ar-jn','ar-tp','ar-doi','ar-abs','ar-kf'].forEach(i=>{const e=document.getElementById(i);if(e)e.value='';});fileInput.value='';
+  renderArt();updBdg();toast('Article saved offline','s');
+}
+function renderArt(q=''){
+  const arts=D.g('articles').filter(a=>`${a.title} ${a.author||''} ${a.topic||''} ${a.category||''}`.toLowerCase().includes(q.toLowerCase()));
+  const el=document.getElementById('art-cnt');
+  if(!arts.length){el.innerHTML=`<div class="empty"><svg width="80" height="64" viewBox="0 0 80 64" fill="none"><rect x="10" y="4" width="60" height="56" rx="8" fill="#E8F1FF"/><rect x="10" y="4" width="60" height="14" rx="8" fill="#C2D8FF"/><rect x="18" y="28" width="34" height="3" rx="1.5" fill="#0061FF" opacity="0.4"/><rect x="18" y="36" width="26" height="3" rx="1.5" fill="#0061FF" opacity="0.3"/><rect x="18" y="44" width="30" height="3" rx="1.5" fill="#0061FF" opacity="0.2"/></svg><div class="empty-title">No articles yet</div><div class="empty-sub">Click "+ Upload Article" to store research papers offline</div></div>`;return;}
+  el.innerHTML=[...arts].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).map(a=>`<div class="art-card">
+    <div class="art-ic">${a.fileData?'📄':'📰'}</div>
+    <div style="flex:1;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="font-size:14px;font-weight:700;color:var(--text);letter-spacing:-0.2px;">${a.title}</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px;">${[a.author,a.year,a.journal].filter(Boolean).join(' · ')}</div>
+          <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;"><span class="badge badge-blue">${a.category}</span>${a.topic?`<span class="badge badge-gray">${a.topic}</span>`:''} ${a.fileData?`<span class="badge badge-green">📎 File attached</span>`:''}</div>
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          ${a.doi?`<a href="${a.doi}" target="_blank" class="btn btn-outline btn-xs">🔗 DOI</a>`:''}
+          ${a.fileData?`<button class="btn btn-green btn-xs" onclick="dlArt('${a.id}')">⬇</button>`:''}
+          <button class="btn btn-red btn-xs" onclick="delArt('${a.id}')">✕</button>
+        </div>
+      </div>
+      ${a.abstract?`<div style="font-size:12.5px;color:var(--text2);line-height:1.65;margin-top:8px;">${a.abstract.slice(0,200)}${a.abstract.length>200?'…':''}</div>`:''}
+      ${a.findings?`<div class="alert alert-blue mt2"><span class="alert-lbl">Key Findings</span>${a.findings}</div>`:''}
+    </div>
+  </div>`).join('');
+}
+function filterArt(q){renderArt(q);}
+function dlArt(id){const a=D.g('articles').find(x=>x.id===id);if(!a||!a.fileData)return;const l=document.createElement('a');l.href=a.fileData;l.download=a.fileName||a.title+'.pdf';l.click();}
+function delArt(id){if(!confirm('Delete this article?'))return;D.s('articles',D.g('articles').filter(a=>a.id!==id));renderArt();updBdg();}
+
+// ─── DASHBOARD ───
+function renderDash(){
+  const pts=D.g('patients'),appts=D.g('appointments'),axs=D.g('assessments'),plans=D.g('ex_plans');
+  document.getElementById('s-pts').textContent=pts.length;
+  document.getElementById('s-appts').textContent=appts.length;
+  document.getElementById('s-ass').textContent=axs.length;
+  document.getElementById('s-exs').textContent=plans.length;
+  const now=new Date();
+  const up=[...appts].filter(a=>{try{return new Date(`${a.date} ${a.time}`)>=now&&a.status!=='Cancelled'&&a.status!=='Completed';}catch{return false;}}).sort((a,b)=>new Date(`${a.date} ${a.time}`)-new Date(`${b.date} ${b.time}`)).slice(0,4);
+  const da=document.getElementById('dash-appts');
+  if(up.length)da.innerHTML=up.map(a=>{const p=pts.find(x=>x.id===a.patientId);const pn=p?`${p.firstName} ${p.lastName}`:'Unknown';return`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);"><div style="background:var(--blue);color:white;border-radius:9px;padding:7px 11px;text-align:center;min-width:56px;flex-shrink:0;"><div style="font-size:14px;font-weight:800;line-height:1;">${a.time}</div><div style="font-size:9px;font-weight:600;opacity:.75;margin-top:2px;">${new Date(a.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</div></div><div><div style="font-weight:700;font-size:13.5px;color:var(--text);">${pn}</div><div style="font-size:11.5px;color:var(--text3);">${a.type} · ${a.duration}min</div></div></div>`;}).join('');
+  else da.innerHTML='<div class="empty" style="padding:24px 0;"><svg width="48" height="40" viewBox="0 0 48 40" fill="none"><rect x="4" y="6" width="40" height="32" rx="5" fill="#E8F1FF"/><rect x="4" y="6" width="40" height="10" rx="5" fill="#C2D8FF"/></svg><div style="font-size:13px;font-weight:500;color:var(--text3);margin-top:8px;">No upcoming appointments</div></div>';
+  const rp=[...pts].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,4);
+  const dp=document.getElementById('dash-pats');
+  if(rp.length)dp.innerHTML=rp.map(p=>{const ini=(p.firstName[0]+(p.lastName[0]||'')).toUpperCase();return`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);"><div style="width:34px;height:34px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:white;flex-shrink:0;">${ini}</div><div><div style="font-weight:700;font-size:13.5px;color:var(--text);">${p.firstName} ${p.lastName}</div><div style="font-size:11.5px;color:var(--text3);">${p.condition||'—'}${p.sport?' · '+p.sport:''}</div></div></div>`;}).join('');
+  else dp.innerHTML='<div style="padding:20px 0;text-align:center;font-size:13px;color:var(--text3);">No patients yet</div>';
+}
+
+// ─── UTILS ───
+function updBdg(){
+  document.getElementById('nc-p').textContent=D.g('patients').length;
+  document.getElementById('nc-e').textContent=D.g('custom_ex').length;
+  document.getElementById('nc-t').textContent=D.g('sessions').length;
+  const up=D.g('appointments').filter(a=>{try{return new Date(`${a.date} ${a.time}`)>=new Date()&&a.status!=='Cancelled'&&a.status!=='Completed';}catch{return false;}}).length;
+  document.getElementById('nc-a').textContent=up;
+  document.getElementById('nc-ar').textContent=D.g('articles').length;
+}
+function toast(msg,type=''){
+  const s=document.getElementById('t-shelf');const el=document.createElement('div');
+  el.className='toast '+(type||'');
+  const ic={s:'✓',e:'✕',w:'⚠'}[type]||'●';
+  el.innerHTML=`<span>${ic}</span> ${msg}`;s.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity 0.3s';setTimeout(()=>el.remove(),300);},3000);
+}
+
+// ─── INIT ───
+(function(){
+  document.getElementById('tb-dt').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('ax-dt').value=new Date().toISOString().split('T')[0];
+  updAI();updBdg();renderDash();renderGL();
+})();
+</script>
+</body>
+</html>
